@@ -176,6 +176,7 @@ test('nevtralizacija postavi obe snovi na platno', () => {
   const s = reducer(withCanvas([['a', 'NaOH'], ['b', 'HCl', 200, 100]], ['NaOH', 'HCl']), bond('a', 'b', 3))
   assert.deepEqual(s.canvas.map((i) => i.substanceId), ['NaCl', 'H2O'])
   assert.deepEqual(s.lastResult.newDiscoveries, ['NaCl', 'H2O'])
+  assert.deepEqual(s.lastResult.reactants, ['NaOH', 'HCl'])
 })
 
 test('Na + H₂O da NaOH in ostanek H, ki ni odkritje', () => {

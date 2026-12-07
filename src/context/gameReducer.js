@@ -7,8 +7,9 @@
 //                  (fragmenti, npr. OH, CH₃, sem ne spadajo – obstajajo samo na platnu)
 //   discoveries  – odkrite snovi in fragmenti po vrsti: { id, discoveredAt }
 //   lastResult   – izid zadnjega združevanja za infoboks, animacijo in povratno informacijo:
-//                  uspeh:   { type: 'discovery' | 'known', sourceId, targetId, createdIds,
+//                  uspeh:   { type: 'discovery' | 'known', sourceId, targetId, reactants, createdIds,
 //                             products, newDiscoveries, equation, recipeType, note }
+//                  reactants sta ID-ja snovi (npr. ['NaOH', 'HCl']), za izzive in dosežke.
 //                  neuspeh: { type: 'no-recipe', sourceId, targetId, reactants, reason }
 //                  createdIds so ID-ji novih elementov na platnu; prvi je glavni produkt.
 
@@ -144,6 +145,7 @@ export function createGameReducer({
             type: newDiscoveries.length > 0 ? 'discovery' : 'known',
             sourceId: source.id,
             targetId: target.id,
+            reactants,
             createdIds: newItems.map((item) => item.id),
             products: productIds,
             newDiscoveries,

@@ -83,7 +83,8 @@ in `TOTAL_SUBSTANCES` (19).
 | `lastResult` | izid zadnjega združevanja (glej spodaj) |
 
 `lastResult` pri uspehu:
-`{ type: 'discovery' | 'known', sourceId, targetId, createdIds, products, newDiscoveries, equation, recipeType, note }`
+`{ type: 'discovery' | 'known', sourceId, targetId, reactants, createdIds, products, newDiscoveries, equation, recipeType, note }`
+– `reactants` sta ID-ja snovi, ki sta reagirali (npr. `['NaOH', 'HCl']`).
 – `createdIds` so ID-ji novih elementov na platnu (prvi je glavni produkt), za animacijo.
 Glavni produkt nastane na mestu cilja, ostanki 56 px desno od njega.
 
@@ -100,3 +101,35 @@ Reducer (`gameReducer.js`) je čista funkcija brez Reacta, zato je testiran v `g
 ## Testi
 `npm test` (vgrajeni test runner Node.js, brez dodatnih paketov). Testi med drugim preverijo,
 da vsak recept ohranja atome in da je vsaka snov dosegljiva z atomi, odklenjenimi do njene stopnje.
+
+## Izobraževalni sistem (srednješolska raven)
+
+### `src/data/chemistry.js` in `src/logic/chemistry.js`
+Dodatni podatki, ločeni od `molecules.json`:
+
+- `ATOM_FACTS[simbol]`: `valenceElectrons`, `electronegativity` (Pauling), `atomicMass`.
+- `SUBSTANCE_FACTS[id]` (samo stabilne snovi): `shape` (VSEPR, ključ iz `SHAPE_LABEL`; ionske spojine
+  `lattice`) in `oxidationNumbers` (`{ simbol: število }`).
+
+Iz njih `chemistry.js` izpelje `parseFormula(id)` (sestava iz ID-ja, npr. `Ca(OH)2` → `{ Ca: 1, O: 2, H: 2 }`),
+`molarMass(id)`, `electronegativityDifference(id)` (ΔEN), `predictBond(id)` (ΔEN > 1,7 → ionska)
+in `getChemistryFacts(id)`. Testi preverijo, da se oksidacijska števila seštejejo v 0 in da se
+napoved vezi iz ΔEN ujema s poljem `bond` v `molecules.json`.
+
+### Točke in statistika – `src/context/educationReducer.js`, `EducationProvider.jsx`, `useEducation()`
+Ločen kontekst znotraj `<GameProvider>`. Opazuje `lastResult` in vsako kombinacijo zabeleži;
+stanja igre ne spreminja.
+
+| stanje | pomen |
+|---|---|
+| `attempts`, `successes`, `failures` | število kombinacij |
+| `streak`, `bestStreak` | zaporedne uspešne kombinacije |
+| `scoreEvents` | dobljene točke `{ type: 'discovery', id, points, at }` |
+
+Izpeljano: `points` (vsota), `accuracy` (% uspešnih ali `null`). Akcija: `resetEducation()`
+(kliče se skupaj z `reset()` v gumbu »Začni znova«).
+
+Točkovanje (`src/logic/scoring.js`): nova stabilna snov = stopnja × 10, nov fragment = 5.
+Neuspeh ne odvzame točk. Pri vklopljenem »odkleni vse« se točke ne podeljujejo.
+
+Shranjevanje: `src/logic/educationPersistence.js`, ključ `atomics:education` (ločeno od `atomics:game`).

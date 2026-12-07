@@ -12,6 +12,7 @@ import Journal from '../components/Journal.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
 import Sandbox, { SANDBOX_ID } from '../components/Sandbox.jsx'
 import { useGame } from '../context/useGame.js'
+import { useEducation } from '../context/useEducation.js'
 import { dropPosition } from '../logic/dropPosition.js'
 import { getProgress } from '../logic/progress.js'
 import { STAGES } from '../data/stages.js'
@@ -58,6 +59,7 @@ function SandboxPage() {
         unlockAtom,
         reset,
     } = useGame()
+    const { resetEducation } = useEducation()
 
     // Odklepanje atomov po stopnjah: iz odkritij izračunamo trenutno stopnjo in odklenemo atome
     // vseh stopenj do vključno te. Deluje tudi ob zagonu (npr. po osvežitvi iz shranjenih odkritij).
@@ -116,9 +118,10 @@ function SandboxPage() {
     }
     const markSeen = (id) => setNewIds((prev) => prev.filter((seen) => seen !== id))
 
-    // Začni znova: izbriše shranjen napredek in počisti oznake dnevnika.
+    // Začni znova: izbriše shranjen napredek (igra + točke) in počisti oznake dnevnika.
     const handleReset = () => {
         reset()
+        resetEducation()
         setNewIds([])
         setHasUnseenDiscovery(false)
         setJournalOpen(false)

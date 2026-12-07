@@ -4,12 +4,15 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 import GameProvider from './context/GameProvider.jsx'
+import EducationProvider from './context/EducationProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <GameProvider>
-        <App />
+        <EducationProvider>
+          <App />
+        </EducationProvider>
       </GameProvider>
     </BrowserRouter>
   </StrictMode>,
