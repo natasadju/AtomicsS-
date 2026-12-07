@@ -171,7 +171,12 @@ function Sandbox({ items, rejection, fusion, liftedId, onBond, onRejectEnd }) {
 
   return (
     <section ref={setRefs} className={className} aria-label="Platno za sestavljanje atomov">
-      {items.length === 0 && <p className="sandbox-hint">Sem povleci atome</p>}
+      {items.length === 0 && (
+        <p className="sandbox-hint">
+          <strong>ZAČNI NA PLATNU</strong>
+          <span>Izberi element in ga povleci sem. Za povezavo povleci z roba enega atoma na drugega.</span>
+        </p>
+      )}
       {fusion?.ghosts.map((ghost) => (
         <FusionGhost key={`${fusion.key}-${ghost.id}`} {...ghost} />
       ))}
