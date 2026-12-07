@@ -37,14 +37,16 @@ function AtomChip({ symbol, name, group, isNew }) {
 // Zaklenjen atom: siv, dotted, ni vlečljiv.
 function LockedChip({ symbol, name }) {
   return (
-    <div
+    <button
+      type="button"
+      disabled
       className="atom-chip atom-chip--locked"
       title={`${name} – zaklenjeno`}
       aria-label={`${name} – zaklenjeno`}
     >
       {symbol}
       <span className="atom-chip__name">{name}</span>
-    </div>
+    </button>
   )
 }
 
@@ -63,9 +65,9 @@ function AtomBar({ inventory = [], allUnlocked = false, onToggleUnlockAll }) {
   }
 
   return (
-    <div className="island atom-bar">
+    <aside className="island atom-bar" aria-labelledby="atom-bar-title">
       <div className="atom-bar__heading">
-        <span className="atom-bar__title">ELEMENTI</span>
+        <span id="atom-bar-title" className="atom-bar__title">ELEMENTI</span>
         <span className="atom-bar__count">
           {orderedAtoms.filter((atom) => allUnlocked || inventory.includes(atom.symbol)).length} / {orderedAtoms.length}
         </span>
@@ -86,12 +88,12 @@ function AtomBar({ inventory = [], allUnlocked = false, onToggleUnlockAll }) {
           type="checkbox"
           checked={allUnlocked}
           onChange={(event) => onToggleUnlockAll?.(event.target.checked)}
-          aria-label="Odkleni vse atome"
+          aria-label="Prosti način – odkleni vse atome"
         />
         <span className="atom-bar__toggle-track" aria-hidden="true" />
         <span className="atom-bar__toggle-label">Prosti način</span>
       </label>
-    </div>
+    </aside>
   )
 }
 
