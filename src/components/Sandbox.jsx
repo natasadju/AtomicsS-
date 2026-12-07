@@ -3,6 +3,7 @@ import { useDraggable, useDroppable } from '@dnd-kit/core'
 import { electronTransfers } from '../logic/electronTransfers.js'
 import { getStructure } from '../logic/structures.js'
 import { getSubstance } from '../logic/gameData.js'
+import { DEFAULT_DIAMETER } from '../logic/atomSize.js'
 import { useBondDrag } from '../logic/useBondDrag.js'
 import Atom from './Atom.jsx'
 import Molecule from './Molecule.jsx'
@@ -72,6 +73,10 @@ function PlacedItem({
   }
 
   const ionizing = appear?.ionizing
+  const structure = getStructure(substanceId)
+  const actionAtomSize = Math.max(...structure.atoms.map((atom) => atom.size))
+  const actionScale = Math.max(0.9, Math.min(1.15, actionAtomSize / DEFAULT_DIAMETER))
+  const actionOffset = Math.ceil(actionAtomSize / 2 + 32)
   const substance = getSubstance(substanceId)
   const substanceName = substance?.name ?? substanceId
   const substanceFormula = substance?.formula ?? substanceId
@@ -114,7 +119,12 @@ function PlacedItem({
       className={['placed-item', isDragging && 'placed-item--dragging', lifted && 'placed-item--lifted']
         .filter(Boolean)
         .join(' ')}
-      style={{ left: x, top: y }}
+      style={{
+        left: x,
+        top: y,
+        '--action-scale': actionScale,
+        '--action-top': `-${actionOffset}px`,
+      }}
       data-item-id={id}
     >
       <div className="placed-item__actions" role="group" aria-label={`${substanceName} dejanja`}>
