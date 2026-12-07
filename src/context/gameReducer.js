@@ -43,7 +43,7 @@ export function createInitialState(atoms) {
 
 const newId = () => crypto.randomUUID()
 
-// Napredek x/19: šteje samo stabilne snovi (brez fragmentov in dodatnih snovi, kot je SO₃).
+// Napredek x/29: šteje samo stabilne snovi (brez fragmentov in dodatnih snovi, kot je SO₃).
 export function progressOf(discoveries, countsInProgress) {
   return discoveries.filter((d) => countsInProgress(d.id)).length
 }

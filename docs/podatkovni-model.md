@@ -30,17 +30,17 @@ Seznam atomov v stranski vrstici.
 | `description`, `foundIn`, `uses` | besedilo za infoboks (fragmenti nimajo `uses`) |
 | `hint` | namig (US11), samo pri stabilnih snoveh |
 | `freeElectrons` | samo pri fragmentih: koliko prostih elektronov ima delec |
-| `countsInProgress` | `false`, če snov ne šteje v napredek x/19 (SO₃) |
+| `countsInProgress` | `false`, če snov ne šteje v napredek x/29 (SO₃) |
 
-V igri je 19 snovi, ki štejejo v napredek (stopnje 4 / 6 / 4 / 5), dodatna snov SO₃
-in 6 fragmentov: OH, CH, CH₂, CH₃, NH, NH₂.
+V igri je 29 snovi, ki štejejo v napredek (stopnje 4 / 8 / 7 / 10), dodatna snov SO₃
+in 6 fragmentov: OH, CH, CH₂, CH₃, NH, NH₂. Nove snovi so CaCO₃, CaCl₂, NH₄Cl, H₂CO₃, H₂S, NaHCO₃, NH₄HCO₃, NO, NO₂ in HNO₃.
 
 **Fragmenti** so realni, a nestabilni delci s prostimi elektroni (zato »hočejo« še eno vez).
 Z njimi snovi gradimo po korakih: C → CH → CH₂ → CH₃ → CH₄, N → NH → NH₂ → NH₃, O → OH → H₂O.
 Ne štejejo v napredek in ne gredo v inventar (obstajajo samo na platnu), so pa med odkritji
 (za mini infoboks).
 
-**Recept** (`recipes[]`, 46 receptov):
+**Recept** (`recipes[]`, 58 receptov):
 ```json
 { "reactants": ["C", "O2"], "products": ["CO", "O"], "type": "elementary", "note": "Nepopolno gorenje ogljika." }
 ```
@@ -69,8 +69,8 @@ explainRejection('H', 'H')     // → null (recept obstaja)
 ```
 `combine` sprejme ID-je ali objekte (`{ symbol }`, `{ id }`, `{ substanceId }`). Ob nalaganju se
 preverijo podatki: neznana snov, podvojen recept, recept brez točno dveh reaktantov ali zavrnitev,
-ki je hkrati recept, vržejo napako. `gameData.js` izvaža še `isFragment(id)`, `countsInProgress(id)`
-in `TOTAL_SUBSTANCES` (19).
+ki je hkrati recept, oziroma recept, ki ne ohranja atomov, vržejo napako. `gameData.js` izvaža še `isFragment(id)`, `countsInProgress(id)`
+in `TOTAL_SUBSTANCES` (29).
 
 ## Globalno stanje – `src/context/`
 `<GameProvider>` (v `main.jsx`) hrani stanje z `useReducer`; v komponentah ga dobimo z `useGame()`.
@@ -115,6 +115,10 @@ Iz njih `chemistry.js` izpelje `parseFormula(id)` (sestava iz ID-ja, npr. `Ca(OH
 `molarMass(id)`, `electronegativityDifference(id)` (ΔEN), `predictBond(id)` (ΔEN > 1,7 → ionska)
 in `getChemistryFacts(id)`. Testi preverijo, da se oksidacijska števila seštejejo v 0 in da se
 napoved vezi iz ΔEN ujema s poljem `bond` v `molecules.json`.
+
+Pravilo ΔEN je poenostavitev: amonijeve soli (NH₄Cl, NH₄HCO₃) so ionske, čeprav je ΔEN majhna,
+ker je NH₄⁺ večatomni ion. Take snovi so v `EN_RULE_EXCEPTIONS` z razlago (`enRuleException`).
+Za vrsto vezi zato vedno velja polje `bond` iz `molecules.json`.
 
 ### Točke, izzivi in statistika – `src/context/educationReducer.js`, `EducationProvider.jsx`, `useEducation()`
 Ločen kontekst znotraj `<GameProvider>`. Opazuje `lastResult` in vsako kombinacijo zabeleži;

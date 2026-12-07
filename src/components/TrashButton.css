@@ -1,14 +1,20 @@
 .trash-island {
   bottom: 24px;
   left: 24px;
-  width: 60px;
-  height: 60px;
+  min-height: 52px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 9px;
+  padding: 0 14px;
   color: var(--color-text-muted);
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.trash-island__label {
+  font-size: 0.76rem;
+  font-weight: 700;
 }
 
 .trash-island__icon {
@@ -41,6 +47,19 @@
   border-color: var(--color-remove);
   background-color: var(--color-remove-tint);
   color: var(--color-remove);
+}
+
+@media (max-width: 760px) {
+  .trash-island {
+    left: 12px;
+    bottom: 12px;
+    min-width: 52px;
+    padding: 0 12px;
+  }
+
+  .trash-island__label {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

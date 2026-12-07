@@ -7,7 +7,7 @@ const BOND_GAP = 7
 const ELECTRON_RADIUS = 4.5
 
 // Dvojna in trojna vez sta vzporedni črti, razmaknjeni pravokotno na smer vezi.
-function BondLines({ from, to, order }) {
+function BondLines({ from, to, order, type }) {
   const length = Math.hypot(to.x - from.x, to.y - from.y)
   const nx = -(to.y - from.y) / length
   const ny = (to.x - from.x) / length
@@ -17,6 +17,7 @@ function BondLines({ from, to, order }) {
     return (
       <line
         key={i}
+        className={type === 'ionic' ? 'molecule__ionic-bond' : undefined}
         style={{ '--bond-length': length }}
         x1={from.x + nx * offset}
         y1={from.y + ny * offset}
@@ -38,7 +39,7 @@ function Molecule({ substanceId, renderAtom = defaultRenderAtom }) {
     <div className="molecule">
       <svg className="molecule__bonds" aria-hidden="true">
         {bonds.map((bond, i) => (
-          <BondLines key={i} from={atoms[bond.from]} to={atoms[bond.to]} order={bond.order} />
+          <BondLines key={i} from={atoms[bond.from]} to={atoms[bond.to]} order={bond.order} type={bond.type} />
         ))}
         {freeElectronPositions(structure).map((electron, i) => (
           <circle

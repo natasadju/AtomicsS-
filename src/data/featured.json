@@ -1834,5 +1834,673 @@
         "url": "https://eucbeniki.sio.si/kemija8/1234/index4.html"
       }
     ]
+  },
+  "CaCO3": {
+    "tagline": "Apnenec, kreda in marmor",
+    "image": {
+      "src": "/featured/CaCO3.svg",
+      "alt": "APNENEC IN KALCIT",
+      "caption": "Apnenčasta pokrajina in školjčna lupina ponazarjata dve pogosti obliki kalcijevega karbonata."
+    },
+    "intro": "Kalcijev karbonat je ionska spojina s formulo CaCO₃. V naravi je glavna sestavina apnenca, krede in marmorja, pa tudi lupin številnih organizmov.",
+    "sections": [
+      {
+        "title": "Zgradba",
+        "text": "Sestavljata ga kalcijev ion Ca²⁺ in karbonatni ion CO₃²⁻. Karbonatni ion ima en atom ogljika in tri atome kisika; v trdni snovi so ioni urejeni v kristalno mrežo."
+      },
+      {
+        "title": "V kraški pokrajini",
+        "text": "Voda z raztopljenim ogljikovim dioksidom počasi raztaplja apnenec. Ko CO₂ uide iz vode, se kalcijev karbonat znova odlaga in lahko nastajajo kapniki."
+      }
+    ],
+    "process": {
+      "title": "Nastanek in kroženje",
+      "steps": [
+        {
+          "title": "Žganje apnenca",
+          "text": "Pri segrevanju apnenca nastaneta kalcijev oksid in ogljikov dioksid.",
+          "equation": "CaCO₃ → CaO + CO₂"
+        },
+        {
+          "title": "Vezava ogljikovega dioksida",
+          "text": "Kalcijev oksid reagira z ogljikovim dioksidom in nastane kalcijev karbonat.",
+          "equation": "CaO + CO₂ → CaCO₃"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Formula",
+        "value": "CaCO₃"
+      },
+      {
+        "label": "Vrsta snovi",
+        "value": "ionska sol"
+      },
+      {
+        "label": "Mineral",
+        "value": "kalcit"
+      },
+      {
+        "label": "V vodi",
+        "value": "slabo topen"
+      }
+    ],
+    "didYouKnow": [
+      "Kreda in školjčne lupine sta večinoma iz kalcijevega karbonata."
+    ],
+    "sources": [
+      {
+        "title": "PubChem: Calcium carbonate",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Calcium-carbonate"
+      },
+      {
+        "title": "Britannica: Calcium carbonate",
+        "url": "https://www.britannica.com/science/calcium-carbonate"
+      }
+    ]
+  },
+  "CaCl2": {
+    "tagline": "Sol, ki veže vlago",
+    "image": {
+      "src": "/featured/CaCl2.svg",
+      "alt": "SOL ZA CESTE IN SUŠENJE",
+      "caption": "Kristali in snežinka ponazarjajo uporabo kalcijevega klorida pri sušenju in zimskem vzdrževanju cest."
+    },
+    "intro": "Kalcijev klorid je ionska spojina s formulo CaCl₂. En kalcijev ion Ca²⁺ je v kristalu povezan z dvema kloridnima ionoma Cl⁻.",
+    "sections": [
+      {
+        "title": "Zakaj veže vodo",
+        "text": "Kalcijev klorid je higroskopen: iz zraka privlači in veže vodo. Zato ga uporabljamo kot sušilno sredstvo, ob stiku z vlago pa lahko tvori hidrate."
+      },
+      {
+        "title": "V vsakdanji rabi",
+        "text": "Raztopina kalcijevega klorida znižuje temperaturo zmrzišča vode. Uporablja se za posip cest in nadzor prašenja na neasfaltiranih površinah."
+      }
+    ],
+    "process": {
+      "title": "Nastanek spojine",
+      "steps": [
+        {
+          "title": "Prenos elektronov",
+          "text": "Kalcij odda dva elektrona; vsak od dveh atomov klora sprejme po enega.",
+          "equation": "Ca + Cl₂ → CaCl₂"
+        },
+        {
+          "title": "Kristalna zgradba",
+          "text": "Nasprotno nabiti ioni se privlačijo in se uredijo v ionsko kristalno mrežo.",
+          "equation": "Ca²⁺ + 2 Cl⁻ → CaCl₂"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Formula",
+        "value": "CaCl₂"
+      },
+      {
+        "label": "Vrsta vezi",
+        "value": "ionska"
+      },
+      {
+        "label": "Videz",
+        "value": "bela trdna snov"
+      },
+      {
+        "label": "Lastnost",
+        "value": "veže vlago"
+      }
+    ],
+    "didYouKnow": [
+      "Brezvodni CaCl₂ lahko uporabljamo za sušenje plinov in tekočin."
+    ],
+    "sources": [
+      {
+        "title": "PubChem: Calcium chloride",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Calcium-dichloride"
+      },
+      {
+        "title": "CAMEO Chemicals: Calcium chloride",
+        "url": "https://cameochemicals.noaa.gov/chemical/2574"
+      }
+    ]
+  },
+  "NH4Cl": {
+    "tagline": "Amonijev ion in kloridni ion",
+    "image": {
+      "src": "/featured/NH4Cl.svg",
+      "alt": "KRISTALI SALMIAKA",
+      "caption": "Beli kristali in prikaz amonijevega ter kloridnega iona ponazarjajo ionsko spojino NH₄Cl."
+    },
+    "intro": "Amonijev klorid (NH₄Cl) je ionska spojina iz amonijevega iona NH₄⁺ in kloridnega iona Cl⁻. Poznamo ga tudi pod imenom salmiak.",
+    "sections": [
+      {
+        "title": "Amonijev ion",
+        "text": "Amonijev ion nastane, ko molekula amoniaka sprejme proton. V ionu je dušik povezan s štirimi vodikovimi atomi."
+      },
+      {
+        "title": "Uporaba",
+        "text": "Amonijev klorid se uporablja v nekaterih suhih baterijah, gnojilih in kot talilo pri spajkanju. V vodi se raztaplja in daje rahlo kislo raztopino."
+      }
+    ],
+    "process": {
+      "title": "Kako nastane",
+      "steps": [
+        {
+          "title": "Prenos protona",
+          "text": "Amoniak sprejme proton iz klorovodikove kisline in nastaneta amonijev ter kloridni ion.",
+          "equation": "NH₃ + HCl → NH₄Cl"
+        },
+        {
+          "title": "Nastanek kristala",
+          "text": "Nasprotno nabita iona se uredita v ionsko kristalno mrežo.",
+          "equation": "NH₄⁺ + Cl⁻ → NH₄Cl"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Formula",
+        "value": "NH₄Cl"
+      },
+      {
+        "label": "Drugo ime",
+        "value": "salmiak"
+      },
+      {
+        "label": "Vrsta snovi",
+        "value": "ionska sol"
+      },
+      {
+        "label": "Videz",
+        "value": "beli kristali"
+      }
+    ],
+    "didYouKnow": [
+      "Amonijev klorid je tudi ena od surovin v nekaterih suhih baterijah."
+    ],
+    "sources": [
+      {
+        "title": "PubChem: Ammonium chloride",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/ammonium_chloride"
+      },
+      {
+        "title": "ChEBI: Ammonium chloride",
+        "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:31206"
+      }
+    ]
+  },
+  "H2CO3": {
+    "tagline": "Ogljikov dioksid, raztopljen v vodi",
+    "image": {
+      "src": "/featured/H2CO3.svg",
+      "alt": "CO₂ V VODI",
+      "caption": "Mehurčki CO₂ v vodi ponazarjajo ravnotežje med raztopljenim ogljikovim dioksidom in ogljikovo kislino."
+    },
+    "intro": "Ogljikova kislina (H₂CO₃) je šibka kislina, ki nastaja, ko se ogljikov dioksid raztaplja v vodi. Reakcija je ravnotežna: večina raztopljenega CO₂ ostane v obliki CO₂(aq), le del pa je H₂CO₃.",
+    "sections": [
+      {
+        "title": "Ravnotežje v vodi",
+        "text": "Ogljikov dioksid in voda se povežeta, nastala ogljikova kislina pa lahko odda proton. Zato je pomembna pri uravnavanju kislosti naravnih voda."
+      },
+      {
+        "title": "Gazirane pijače",
+        "text": "V gazirani pijači je pod tlakom raztopljen CO₂. Ko steklenico odpremo, CO₂ uhaja v obliki mehurčkov in ravnotežje se pomakne nazaj proti vodi in ogljikovemu dioksidu."
+      }
+    ],
+    "process": {
+      "title": "Ravnotežje nastanka",
+      "steps": [
+        {
+          "title": "Raztapljanje",
+          "text": "Ogljikov dioksid prehaja iz zraka ali mehurčkov v vodo.",
+          "equation": "CO₂(g) ⇌ CO₂(aq)"
+        },
+        {
+          "title": "Nastanek kisline",
+          "text": "Del raztopljenega ogljikovega dioksida reagira z vodo.",
+          "equation": "CO₂(aq) + H₂O ⇌ H₂CO₃"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Formula",
+        "value": "H₂CO₃"
+      },
+      {
+        "label": "Vrsta",
+        "value": "šibka kislina"
+      },
+      {
+        "label": "Nastanek",
+        "value": "CO₂ + H₂O"
+      },
+      {
+        "label": "Ravnotežje",
+        "value": "reverzibilno"
+      }
+    ],
+    "didYouKnow": [
+      "Ogljikova kislina sodeluje pri preperevanju apnenca in nastanku kraških jam."
+    ],
+    "sources": [
+      {
+        "title": "PubChem: Carbonic acid",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Carbonic-acid"
+      },
+      {
+        "title": "Chemistry LibreTexts: Carbonic acid equilibrium",
+        "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/CLUE%3A_Chemistry_Life_the_Universe_and_Everything/09%3A_Reaction_Systems/9.4%3A_Coupled_Non-Equilibrium_Reaction_Systems"
+      }
+    ]
+  },
+  "H2S": {
+    "tagline": "Strupen plin z vonjem po gnilih jajcih",
+    "image": {
+      "src": "/featured/H2S.svg",
+      "alt": "VULKANSKI PLINI",
+      "caption": "Vulkanski izhodi in opozorilni simbol prikazujejo naravne vire ter nevarnost vodikovega sulfida."
+    },
+    "intro": "Vodikov sulfid (H₂S) je brezbarven, zelo strupen plin. V majhnih koncentracijah ima značilen vonj po gnilih jajcih, pri večjih koncentracijah pa lahko ohromi voh, zato vonj ni zanesljivo opozorilo.",
+    "sections": [
+      {
+        "title": "Kje nastaja",
+        "text": "Nastaja pri razkrajanju organskih snovi brez kisika. Pojavlja se v močvirjih, kanalizaciji, vulkanskih plinih, vročih vrelcih in zemeljskem plinu."
+      },
+      {
+        "title": "Zgradba in uporaba",
+        "text": "Molekula ima ukrivljeno obliko. Vodikov sulfid se uporablja kot surovina pri pridobivanju žvepla, vendar je zaradi strupenosti z njim treba ravnati strokovno."
+      }
+    ],
+    "process": {
+      "title": "Nastanek in kroženje",
+      "steps": [
+        {
+          "title": "Neposredna sinteza",
+          "text": "Pri povišani temperaturi se vodik lahko poveže z žveplom.",
+          "equation": "H₂ + S → H₂S"
+        },
+        {
+          "title": "Naravni nastanek",
+          "text": "Mikroorganizmi lahko pri razgradnji snovi brez kisika sproščajo vodikov sulfid."
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Formula",
+        "value": "H₂S"
+      },
+      {
+        "label": "Vez",
+        "value": "polarna kovalentna"
+      },
+      {
+        "label": "Agregatno stanje",
+        "value": "plin"
+      },
+      {
+        "label": "Varnost",
+        "value": "zelo strupen"
+      }
+    ],
+    "didYouKnow": [
+      "Pri višjih koncentracijah vodikovega sulfida človek njegovega vonja ne zazna več zanesljivo."
+    ],
+    "sources": [
+      {
+        "title": "PubChem: Hydrogen sulfide",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Hydrogen-Sulfide"
+      },
+      {
+        "title": "NIOSH: Hydrogen sulfide",
+        "url": "https://www.cdc.gov/niosh/npg/npgd0337.html"
+      }
+    ]
+  },
+  "NaHCO3": {
+    "tagline": "Soda bikarbona",
+    "image": {
+      "src": "/featured/NaHCO3.svg",
+      "alt": "SODA BIKARBONA",
+      "caption": "Posoda s sodo bikarbono in vzhajajoči mehurčki prikazujejo uporabo natrijevega hidrogenkarbonata pri peki."
+    },
+    "intro": "Natrijev hidrogenkarbonat (NaHCO₃), znan kot soda bikarbona, je ionska sol. Sestavljata ga natrijev ion Na⁺ in hidrogenkarbonatni ion HCO₃⁻, ki lahko sodeluje tako kot kislina kot baza.",
+    "sections": [
+      {
+        "title": "Pri peki",
+        "text": "V testu natrijev hidrogenkarbonat reagira s kislinami in sprošča ogljikov dioksid. Mehurčki plina pomagajo testu vzhajati."
+      },
+      {
+        "title": "Nevtralizacija",
+        "text": "Soda bikarbona lahko nevtralizira kisline. Pri segrevanju razpada in prav tako sprošča ogljikov dioksid."
+      }
+    ],
+    "process": {
+      "title": "Dve poti do sode bikarbone",
+      "steps": [
+        {
+          "title": "Pot prek natrijevega hidroksida",
+          "text": "V igri NaOH nastane, ko združiš Na + H₂O; ko je na voljo fragment OH, deluje tudi Na + OH → NaOH. Natrij se odklene v stopnji ionskih spojin.",
+          "equation": "2 Na + 2 H₂O → 2 NaOH + H₂"
+        },
+        {
+          "title": "Vezava ogljikovega dioksida",
+          "text": "Natrijev hidroksid veže ogljikov dioksid in nastane natrijev hidrogenkarbonat.",
+          "equation": "NaOH + CO₂ → NaHCO₃"
+        },
+        {
+          "title": "Alternativa: pripravi amonijev hidrogenkarbonat",
+          "text": "Če NaOH še nimaš, združi amoniak z ogljikovo kislino.",
+          "equation": "NH₃ + H₂CO₃ → NH₄HCO₃"
+        },
+        {
+          "title": "Zamenjava ionov s kuhinjsko soljo",
+          "text": "Amonijev hidrogenkarbonat nato združi z NaCl. Tako dobiš sodo bikarbono in amonijev klorid.",
+          "equation": "NH₄HCO₃ + NaCl → NaHCO₃ + NH₄Cl"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Formula",
+        "value": "NaHCO₃"
+      },
+      {
+        "label": "Običajno ime",
+        "value": "soda bikarbona"
+      },
+      {
+        "label": "Vrsta snovi",
+        "value": "ionska sol"
+      },
+      {
+        "label": "Uporaba",
+        "value": "peka in čiščenje"
+      }
+    ],
+    "didYouKnow": [
+      "V Solvayevem postopku se iz slanice, amoniaka in ogljikovega dioksida izloča natrijev hidrogenkarbonat."
+    ],
+    "sources": [
+      {
+        "title": "PubChem: Sodium bicarbonate",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodiumbicarbonate"
+      },
+      {
+        "title": "Britannica: Baking soda",
+        "url": "https://www.britannica.com/science/baking-soda"
+      },
+      {
+        "title": "Chemistry LibreTexts: Acid-base reactions",
+        "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introduction_to_General_Chemistry_%28Malik%29/06%3A_Acids_and_bases/06.07%3A_Acid-base_reactions"
+      }
+    ]
+  },
+  "NH4HCO3": {
+    "tagline": "Vmesna snov pri nastanku sode bikarbone",
+    "image": {
+      "src": "/featured/NH4HCO3.svg",
+      "alt": "Kristali amonijevega hidrogenkarbonata in prikaz njegove uporabe v Solvayevem postopku",
+      "caption": "Amonijev hidrogenkarbonat lahko nastane iz amoniaka in ogljikove kisline. Z natrijevim kloridom sodeluje pri nastanku sode bikarbone."
+    },
+    "intro": "Amonijev hidrogenkarbonat (NH₄HCO₃) je ionska spojina, sestavljena iz amonijevega iona NH₄⁺ in hidrogenkarbonatnega iona HCO₃⁻. V Solvayevem postopku je pomemben vmesni produkt.",
+    "sections": [
+      {
+        "title": "Zgradba",
+        "text": "Amonijev ion nastane, ko amoniak sprejme proton. Hidrogenkarbonatni ion je sestavljen iz vodika, ogljika in treh kisikovih atomov ter ima naboj 1−."
+      },
+      {
+        "title": "Vloga pri izdelavi sode",
+        "text": "Pri Solvayevem postopku se amoniak, ogljikov dioksid, voda in slanica pretvorijo v natrijev hidrogenkarbonat in amonijev klorid. Igra ta večstopenjski postopek poenostavi v posamezne reakcije."
+      }
+    ],
+    "process": {
+      "title": "Pot do natrijevega hidrogenkarbonata",
+      "steps": [
+        {
+          "title": "Najprej nastane ogljikova kislina",
+          "text": "Ogljikov dioksid se raztaplja v vodi in vzpostavi ravnotežje z ogljikovo kislino.",
+          "equation": "CO₂ + H₂O ⇌ H₂CO₃"
+        },
+        {
+          "title": "Amoniak sprejme proton",
+          "text": "Amoniak reagira z ogljikovo kislino in nastane amonijev hidrogenkarbonat.",
+          "equation": "NH₃ + H₂CO₃ → NH₄HCO₃"
+        },
+        {
+          "title": "Nastane soda bikarbona",
+          "text": "Amonijev hidrogenkarbonat reagira z natrijevim kloridom. Nastaneta natrijev hidrogenkarbonat in amonijev klorid.",
+          "equation": "NH₄HCO₃ + NaCl → NaHCO₃ + NH₄Cl"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Formula",
+        "value": "NH₄HCO₃"
+      },
+      {
+        "label": "Vrsta snovi",
+        "value": "ionska sol"
+      },
+      {
+        "label": "Videz",
+        "value": "beli kristali"
+      },
+      {
+        "label": "Vloga",
+        "value": "vmesni produkt"
+      }
+    ],
+    "didYouKnow": [
+      "Isti dve soli sta med produkti poenostavljene zadnje stopnje Solvayevega postopka."
+    ],
+    "sources": [
+      {
+        "title": "PubChem: Ammonium bicarbonate",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Ammonium-Bicarbonate"
+      },
+      {
+        "title": "Evropska komisija: Solvayev postopek",
+        "url": "https://emis.vito.be/sites/emis/files/pages/migrated//BREF_LVIC_S%26O.pdf#page=86"
+      }
+    ]
+  },
+  "NO": {
+    "tagline": "Reaktiven dušikov oksid iz vročega zgorevanja",
+    "image": {
+      "src": "/featured/NO.svg",
+      "alt": "DUŠIKOV OKSID",
+      "caption": "Vroči plameni in izpušni plini ponazarjajo nastajanje dušikovega oksida pri visokih temperaturah."
+    },
+    "intro": "Dušikov oksid (NO), imenovan tudi dušikov monoksid, je brezbarven plin in reaktiven prosti radikal. Nastaja pri visokih temperaturah, na primer pri gorenju v motorjih.",
+    "sections": [
+      {
+        "title": "Radikalna molekula",
+        "text": "NO ima neparno število elektronov, zato je radikal. V ozračju je reaktiven in se lahko pretvori v dušikov dioksid."
+      },
+      {
+        "title": "Nastanek pri zgorevanju",
+        "text": "Vroči plameni omogočijo reakcije med dušikom in kisikom, ki pri običajni temperaturi potekajo zelo počasi. Promet in elektrarne so pomembni viri dušikovih oksidov."
+      }
+    ],
+    "process": {
+      "title": "Nastanek in pomen",
+      "steps": [
+        {
+          "title": "V poenostavljenem koraku",
+          "text": "V igri dušikov atom reagira z molekulo kisika; odvečna kisikova atoma se prikažeta kot atom O.",
+          "equation": "N + O₂ → NO + O"
+        },
+        {
+          "title": "V vročem zraku",
+          "text": "Skupna reakcija v vročem zraku je nastanek dušikovega oksida iz dušika in kisika.",
+          "equation": "N₂ + O₂ → 2 NO"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Formula",
+        "value": "NO"
+      },
+      {
+        "label": "Drugo ime",
+        "value": "dušikov monoksid"
+      },
+      {
+        "label": "Videz",
+        "value": "brezbarven plin"
+      },
+      {
+        "label": "Posebnost",
+        "value": "prosti radikal"
+      }
+    ],
+    "didYouKnow": [
+      "NO in NO₂ skupaj pogosto označujemo kot NOₓ."
+    ],
+    "sources": [
+      {
+        "title": "PubChem: Nitric oxide",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/nitric_oxide"
+      },
+      {
+        "title": "EPA: Nitrogen dioxide and NOₓ in air",
+        "url": "https://www.epa.gov/system/files/documents/2026-02/no2_2024_0.pdf#page=1"
+      }
+    ]
+  },
+  "NO2": {
+    "tagline": "Rjavkast plin in sestavina onesnaženega zraka",
+    "image": {
+      "src": "/featured/NO2.svg",
+      "alt": "DUŠIKOV DIOKSID",
+      "caption": "Rjavkast oblak nad mestom ponazarja dušikov dioksid v onesnaženem zraku."
+    },
+    "intro": "Dušikov dioksid (NO₂) je reaktiven, rjavkast plin z ostrim vonjem. Je pomemben onesnaževalec zraka in sodeluje pri nastanku drugih snovi v ozračju.",
+    "sections": [
+      {
+        "title": "Kako nastane",
+        "text": "NO₂ nastaja pri gorenju goriv in z oksidacijo dušikovega oksida. V ozračju se NO in NO₂ hitro pretvarjata drug v drugega."
+      },
+      {
+        "title": "Vpliv na okolje",
+        "text": "NO₂ sodeluje v reakcijah, ki vodijo do nastanka prizemnega ozona in dušikove kisline. Dušikova kislina prispeva k zakisljevanju padavin."
+      }
+    ],
+    "process": {
+      "title": "Nastanek in pomen",
+      "steps": [
+        {
+          "title": "Oksidacija v igri",
+          "text": "Poenostavljen prikaz v igri: dušikov oksid se poveže z atomom kisika. V zraku NO običajno oksidira z ozonom.",
+          "equation": "NO + O → NO₂"
+        },
+        {
+          "title": "V ozračju",
+          "text": "V zraku lahko NO oksidira tudi z ozonom.",
+          "equation": "NO + O₃ → NO₂ + O₂"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Formula",
+        "value": "NO₂"
+      },
+      {
+        "label": "Videz",
+        "value": "rjavkast plin"
+      },
+      {
+        "label": "Skupina",
+        "value": "dušikovi oksidi"
+      },
+      {
+        "label": "Viri",
+        "value": "promet, zgorevanje"
+      }
+    ],
+    "didYouKnow": [
+      "NO₂ je eden od plinov, ki jih spremljamo pri ocenjevanju kakovosti zraka."
+    ],
+    "sources": [
+      {
+        "title": "PubChem: Nitrogen dioxide",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Nitrogen-Dioxide"
+      },
+      {
+        "title": "EPA: Nitrogen dioxide and NOₓ in air",
+        "url": "https://www.epa.gov/system/files/documents/2026-02/no2_2024_0.pdf#page=1"
+      }
+    ]
+  },
+  "HNO3": {
+    "tagline": "Močna kislina, ki nastaja tudi v ozračju",
+    "image": {
+      "src": "/featured/HNO3.svg",
+      "alt": "DUŠIKOVA KISLINA",
+      "caption": "Dežne kaplje nad oblakom ponazarjajo nastajanje dušikove kisline v ozračju."
+    },
+    "intro": "Dušikova kislina (HNO₃) je močna in jedka kislina. V industriji je pomembna surovina, v ozračju pa nastaja pri nadaljnji oksidaciji dušikovih oksidov.",
+    "sections": [
+      {
+        "title": "Zgradba in lastnosti",
+        "text": "Molekula vsebuje en atom vodika, en atom dušika in tri atome kisika. V vodi odda proton, zato raztopina postane kisla."
+      },
+      {
+        "title": "V ozračju in industriji",
+        "text": "V zraku lahko hidroksilni radikal reagira z dušikovim dioksidom. Industrijsko dušikovo kislino pridobivajo z oksidacijo amoniaka v več stopnjah."
+      }
+    ],
+    "process": {
+      "title": "Nastanek in pomen",
+      "steps": [
+        {
+          "title": "Nastanek v zraku",
+          "text": "Hidroksilni radikal reagira z dušikovim dioksidom in nastane dušikova kislina.",
+          "equation": "NO₂ + OH → HNO₃"
+        },
+        {
+          "title": "Nastanek v industriji",
+          "text": "Ostwaldov postopek začne z oksidacijo amoniaka, nato sledita oksidacija NO in absorpcija NO₂ v vodi.",
+          "equation": "NH₃ → NO → NO₂ → HNO₃"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Formula",
+        "value": "HNO₃"
+      },
+      {
+        "label": "Vrsta",
+        "value": "močna kislina"
+      },
+      {
+        "label": "Elementi",
+        "value": "H, N, O"
+      },
+      {
+        "label": "Varnost",
+        "value": "jedka snov"
+      }
+    ],
+    "didYouKnow": [
+      "Dušikova kislina je ena od kislin, ki lahko nastajajo v ozračju iz dušikovih oksidov."
+    ],
+    "sources": [
+      {
+        "title": "PubChem: Nitric acid",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Nitric-acid"
+      },
+      {
+        "title": "NASA: Formation of nitric acid from OH and NO₂",
+        "url": "https://espo.nasa.gov/ages/content/Rate_of_Gas_Phase_Association_of_Hydroxyl_Radical_and_Nitrogen_Dioxide"
+      }
+    ]
   }
 }

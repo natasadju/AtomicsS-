@@ -33,7 +33,10 @@ test('vsak izziv je rešljiv s snovmi do svoje stopnje', () => {
       assert.ok(recipe, `${c.id}: recept ne obstaja`)
       for (const id of c.reaction) assert.ok((getSubstance(id).level ?? 1) <= c.stage, `${c.id}: ${id}`)
     } else {
-      const solutions = stable.filter((s) => s.level <= c.stage && c.match(getFacts(s.id)))
+      const solutions = stable.filter((s) => {
+        const facts = getFacts(s.id)
+        return s.level <= c.stage && facts != null && c.match(facts)
+      })
       assert.ok(solutions.length > 0, `${c.id}: ni rešitve do stopnje ${c.stage}`)
     }
   }

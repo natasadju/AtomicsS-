@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useEducation } from '../context/useEducation.js'
 import { useGame } from '../context/useGame.js'
 import { STAGES } from '../data/stages.js'
+import { trapTabKey } from '../logic/focusTrap.js'
 import { getProgress } from '../logic/progress.js'
 import './EducationPanel.css'
 
@@ -147,14 +148,16 @@ function EducationPanel({ onClose }) {
   const { discoveries, allUnlocked, getSubstance } = useGame()
   const [tab, setTab] = useState('izzivi')
   const closeRef = useRef(null)
+  const dialogRef = useRef(null)
   const { stage } = getProgress(discoveries.map((d) => d.id))
 
-  // Esc zapre; ob odprtju fokus v panel, ob zaprtju nazaj na sprožilni gumb.
+  // Esc zapre, Tab ostane znotraj panela; ob odprtju fokus v panel, ob zaprtju nazaj na sprožilni gumb.
   useEffect(() => {
     const trigger = document.activeElement
     closeRef.current?.focus()
     const onKey = (event) => {
       if (event.key === 'Escape') onClose()
+      else trapTabKey(event, dialogRef.current)
     }
     window.addEventListener('keydown', onKey)
     return () => {
@@ -166,6 +169,7 @@ function EducationPanel({ onClose }) {
   return (
     <div className="education-overlay" onClick={onClose}>
       <section
+        ref={dialogRef}
         className="education"
         role="dialog"
         aria-modal="true"

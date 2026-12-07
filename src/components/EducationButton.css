@@ -1,8 +1,10 @@
+/* Spodaj na sredini, med gumboma Odstrani in Laboratorijski zvezek (enaka višina kot onadva). */
 .education-island {
-  top: 24px;
-  right: 24px;
-  height: 60px;
-  padding: 0 18px;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 52px;
+  padding: 0 16px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -23,21 +25,22 @@
 }
 
 .education-island__points {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
 }
 
 .education-island__unit {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
+  font-weight: 700;
 }
 
 /* Rdeča pika: nov dosežek. */
 .education-island__badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 7px;
+  right: 7px;
   width: 11px;
   height: 11px;
   border-radius: 50%;
@@ -45,11 +48,9 @@
   border: 2px solid var(--color-surface);
 }
 
-/* Na ožjih zaslonih bi gumb prekril vrstico z atomi, zato gre pod njo. */
-@media (max-width: 960px) {
+@media (max-width: 760px) {
   .education-island {
-    top: 100px;
-    height: 48px;
+    bottom: 12px;
   }
 }
 

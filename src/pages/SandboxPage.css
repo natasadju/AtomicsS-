@@ -1,27 +1,32 @@
-/* Celozaslonski sandbox: platno zapolni ves zaslon, plavajoči otoki lebdijo nad njim. */
+/* Celozaslonska laboratorijska miza: pripomočki ostanejo ob robu, sredina je namenjena modelu. */
 .sandbox-page {
   position: fixed;
   inset: 0;
   overflow: hidden;
+  background: #f5f6f8;
 }
 
-/* Platno (Sandbox) raztegnemo čez cel zaslon in dodamo pikčasto mrežo v ozadju.
-   Stilov komponente Sandbox ne spreminjamo – le preglasimo postavitev za novo razporeditev. */
 .sandbox-page .sandbox {
   position: absolute;
   inset: 0;
   border-radius: 0;
   outline: none;
-  background-image: radial-gradient(circle, var(--color-dot-grid) 1.4px, transparent 1.5px);
-  background-size: 24px 24px;
+  background-color: #f5f6f8;
+  background-image: radial-gradient(circle, #dfe3e9 1px, transparent 1.2px);
+  background-size: 28px 28px;
 }
 
-/* --- Skupni videz plavajočih otokov --- */
 .island {
   position: fixed;
   z-index: 5;
   background-color: var(--color-surface);
-  border: 2px solid var(--color-border);
-  border-radius: 18px;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.08);
+  border: 1px solid #d6dbe4;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgb(23 35 56 / 0.08);
+}
+
+@media (max-width: 760px) {
+  .sandbox-page .sandbox {
+    background-size: 22px 22px;
+  }
 }

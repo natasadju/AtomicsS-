@@ -14,6 +14,13 @@
   stroke-linecap: round;
 }
 
+/* Črtkane črte označujejo elektrostatsko privlačnost v ionskih spojinah. */
+.molecule__ionic-bond {
+  stroke-dasharray: 5 5;
+  stroke-width: 2.5;
+  opacity: 0.8;
+}
+
 /* Prosti elektroni rahlo utripajo: delec "hoče" še eno vez. */
 .molecule__electron {
   fill: var(--electron);

@@ -1,12 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useGame } from '../context/useGame.js'
 import { getProgress } from '../logic/progress.js'
 import { HINTS } from '../data/hints.js'
 import './ProgressBar.css'
 
-// Menjava namiga vsakih 20 s. Za hitrejše testiranje lahko začasno znižaš (npr. 3000) in nato vrneš.
-const HINT_INTERVAL_MS = 20000
 const CONGRATS = 'Odkril si vse snovi! Bravo, kemik!'
+const STAGE_OBJECTIVES = [
+  'Sestavi molekule iz enakih atomov.',
+  'Raziskuj, kako se atomi povezujejo v preproste spojine.',
+  'Sestavi ionske spojine in opazuj prenos elektronov.',
+  'Raziskuj kisline, baze in njihove gradnike.',
+]
 
 function BulbIcon() {
   return (
@@ -55,68 +59,61 @@ function ProgressBar() {
     return (counted / total) * 100
   })
 
-  // Namig: besedilo + ključ (sprememba ključa sproži ponoven fade ob menjavi).
-  // Trenutno prikazani namig (h.text) je hkrati "prejšnji" – tako se isti ne ponovi dvakrat zapored.
-  const [hint, setHint] = useState({ text: '', key: 0 })
-  const [hintDeps, setHintDeps] = useState(null)
-
-  // Nov namig TAKOJ ob prehodu stopnje ali novem odkritju (prilagoditev stanja med izrisom, ne v efektu).
   const depsKey = `${stage}|${discoveredKey}`
-  if (hintDeps !== depsKey) {
-    setHintDeps(depsKey)
-    setHint((h) => ({ text: pickHint(current, found, h.text), key: h.key + 1 }))
+  const [hintState, setHintState] = useState({ key: '', text: '', visible: false })
+  const hint = hintState.key === depsKey
+    ? hintState
+    : { key: depsKey, text: '', visible: false }
+
+  const toggleHint = () => {
+    if (hint.visible) {
+      setHintState({ ...hint, visible: false })
+      return
+    }
+    setHintState({
+      key: depsKey,
+      text: pickHint(current, found, hint.text),
+      visible: true,
+    })
   }
 
-  // Periodična menjava vsakih 20 s; timer se počisti ob unmountu in resetira ob spremembi stanja.
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setHint((h) => ({ text: pickHint(current, found, h.text), key: h.key + 1 }))
-    }, HINT_INTERVAL_MS)
-    return () => clearInterval(timer)
-    // current/found sta vezana na depsKey – ob njegovi spremembi se efekt osveži.
-  }, [depsKey]) // eslint-disable-line
-
   return (
-    <section className="island progress-island" aria-label="Potek po stopnjah">
-      <p className="progress__hint" aria-live="polite">
-        <BulbIcon />
-        <span className="progress__hint-text" key={hint.key}>
-          {hint.text}
-        </span>
-      </p>
-
+    <section className="island progress-island" aria-label="Laboratorijska naloga in napredek">
+      <p className="progress__eyebrow">LABORATORIJSKA NALOGA</p>
       <div className="progress__head">
-        <span className="progress__title">
-          Stopnja {stage} · {current.name}
-        </span>
-        <span className="progress__count">
-          {discoveredCount} / {total}
-        </span>
+        <div className="progress__heading">
+          <span className="progress__stage-index">{String(stage).padStart(2, '0')}</span>
+          <span className="progress__title">{current.name}</span>
+        </div>
+        <span className="progress__count">{current.discoveredCount} / {current.total}</span>
       </div>
+
+      <p className="progress__objective">{STAGE_OBJECTIVES[stage - 1]}</p>
 
       {/* Enotna vrstica: zvezno polnjenje čez vse stopnje; meje stopenj so poravnane s sekcijami spodaj. */}
       <div
         className="progress__track"
         role="progressbar"
+        aria-label="Napredek skozi vse stopnje"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(percent)}
+        aria-valuetext={`${discoveredCount} od ${total} snovi; ${Math.round(percent)} odstotkov`}
       >
         <div className="progress__fill" style={{ width: `${percent}%` }} />
         {boundaries.map((pos) => (
           <span key={pos} className="progress__tick" style={{ left: `${pos}%` }} aria-hidden="true" />
         ))}
       </div>
+      <p className="progress__overall">{discoveredCount} od {total} odkritih snovi</p>
 
-      {/* Sekcije so široke sorazmerno s številom snovi (4 : 6 : 4 : 5). */}
-      <div className="progress__stages">
+      <ol className="progress__stages" aria-label="Stopnje napredka">
         {stages.map((s, i) => {
           const status = i < stage - 1 ? 'done' : i === stage - 1 ? 'current' : 'todo'
           return (
-            <div
+            <li
               className={`progress__stage progress__stage--${status}`}
               key={s.name}
-              style={{ flexGrow: s.total }}
             >
               <span className="progress__stage-name">
                 {i + 1} {s.name}
@@ -124,10 +121,31 @@ function ProgressBar() {
               <span className="progress__stage-count">
                 {s.discoveredCount} / {s.total}
               </span>
-            </div>
+            </li>
           )
         })}
+      </ol>
+
+      <div className="progress__hint">
+        <div className="progress__hint-copy">
+          <BulbIcon />
+          <span className="progress__hint-label">Namig</span>
+        </div>
+        <button
+          type="button"
+          className="progress__hint-button"
+          onClick={toggleHint}
+          aria-expanded={hint.visible}
+          aria-controls="progress-hint-text"
+        >
+          {hint.visible ? 'Skrij namig' : 'Pokaži namig'}
+        </button>
       </div>
+      {hint.visible && (
+        <p id="progress-hint-text" className="progress__hint-text" aria-live="polite">
+          {hint.text}
+        </p>
+      )}
 
       <ul className="progress__chips" aria-label={`Snovi stopnje ${stage}`}>
         {current.substances.map((id) => {

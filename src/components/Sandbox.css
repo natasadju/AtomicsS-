@@ -17,8 +17,109 @@
   outline-color: var(--canvas-border-active);
 }
 
+.sandbox:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -5px;
+}
+
 .sandbox-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 280px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.88);
   color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: center;
+  pointer-events: none;
+}
+
+.placed-item__actions {
+  position: absolute;
+  z-index: 2;
+  top: var(--action-top, -60px);
+  left: 50%;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: 0 2px 7px rgb(23 35 56 / 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px) scale(var(--action-scale, 1));
+  transform-origin: center bottom;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.placed-item:hover .placed-item__actions,
+.placed-item:focus-within .placed-item__actions {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(var(--action-scale, 1));
+}
+
+.placed-item__action {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.76;
+}
+
+.placed-item__action svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.placed-item__action:hover,
+.placed-item__action:focus-visible,
+.placed-item__action[aria-pressed='true'] {
+  background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+  opacity: 1;
+}
+
+.placed-item__action:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placed-item__actions {
+    transition: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .placed-item__actions {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0) scale(var(--action-scale, 1));
+  }
+}
+
+.sandbox-hint strong {
+  color: var(--color-text);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
 }
 
 .placed-item {
@@ -52,6 +153,11 @@ body:has(.featured-overlay) .placed-item--lifted {
 
 .placed-item__body--appearing {
   animation: product-appear 0.42s cubic-bezier(0.34, 1.4, 0.64, 1) 0.18s both;
+}
+
+.placed-item__body:focus-visible .atom {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
 }
 
 .placed-item__body--appearing .molecule__bonds line {

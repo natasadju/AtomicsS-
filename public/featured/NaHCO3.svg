@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="SODA BIKARBONA">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#14283b"/><stop offset="1" stop-color="#243e50"/></linearGradient><radialGradient id="glow"><stop stop-color="#f4d8a2" stop-opacity=".35"/><stop offset="1" stop-color="#f4d8a2" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" rx="26" fill="url(#bg)"/><circle cx="170" cy="220" r="180" fill="url(#glow)"/>
+<text x="38" y="46" fill="#b9cada" font-family="system-ui,sans-serif" font-size="16" letter-spacing="3">ATOMICS · LABORATORIJSKI ZVEZEK</text>
+<path d="M60 220 Q170 185 280 220 L260 295 Q170 325 80 295 Z" fill="#fff0c7" stroke="#ffffff" stroke-width="5"/><path d="M80 220 Q170 190 260 220" fill="none" stroke="#fff0c7" stroke-width="12"/><circle cx="130" cy="185" r="12" fill="none" stroke="#fff0c7" stroke-width="5"/><circle cx="185" cy="160" r="18" fill="none" stroke="#fff0c7" stroke-width="5"/><circle cx="225" cy="188" r="9" fill="none" stroke="#fff0c7" stroke-width="5"/>
+<text x="350" y="142" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="700" font-size="31">SODA BIKARBONA</text>
+<text x="352" y="180" fill="#f4d8a2" font-family="system-ui,sans-serif" font-size="18">vzhajanje testa</text>
+<rect x="350" y="214" width="255" height="68" rx="15" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".22"/>
+<text x="368" y="255" fill="#ffffff" font-family="system-ui,sans-serif" font-size="18">NaHCO₃ + kislina → CO₂ + H₂O</text>
+</svg>

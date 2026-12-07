@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { ATOM_FACTS, SHAPE_LABEL, SUBSTANCE_FACTS } from '../data/chemistry.js'
+import { ATOM_FACTS, EN_RULE_EXCEPTIONS, SHAPE_LABEL, SUBSTANCE_FACTS } from '../data/chemistry.js'
 import {
   electronegativityDifference,
   getChemistryFacts,
@@ -61,10 +61,20 @@ test('ionske spojine so kristalna mreža, kovalentne pa ne', () => {
   }
 })
 
-test('napoved vezi iz ΔEN se ujema z vrsto vezi v molecules.json', () => {
+test('napoved vezi iz ΔEN se ujema z vrsto vezi v molecules.json, razen pri navedenih izjemah', () => {
   for (const substance of stable) {
-    assert.equal(predictBond(substance.id), substance.bond, substance.id)
+    const matches = predictBond(substance.id) === substance.bond
+    assert.equal(matches, !EN_RULE_EXCEPTIONS[substance.id], substance.id)
   }
+})
+
+test('izjeme pravila ΔEN so znane snovi z razlago', () => {
+  for (const [id, reason] of Object.entries(EN_RULE_EXCEPTIONS)) {
+    assert.ok(SUBSTANCE_FACTS[id], id)
+    assert.ok(reason.length > 0, id)
+  }
+  assert.match(getChemistryFacts('NH4Cl').enRuleException, /NH₄⁺/)
+  assert.equal(getChemistryFacts('NaCl').enRuleException, null)
 })
 
 test('ΔEN in molska masa za znane primere', () => {

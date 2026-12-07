@@ -1,70 +1,119 @@
-/* Otok napredka: spodaj na sredini, raste navzgor. Širina pusti prostor gumboma za koš in dnevnik. */
 .progress-island {
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(600px, calc(100vw - 180px));
-  padding: 12px 18px 14px;
+  top: 18px;
+  right: 18px;
+  width: min(340px, calc(100vw - 36px));
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 16px;
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* --- Namig --- */
+.progress__eyebrow {
+  margin-bottom: 12px;
+  color: var(--color-primary);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
 .progress__hint {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  font-size: 0.78rem;
-  line-height: 1.3;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.progress__hint-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .progress__hint-icon {
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   color: var(--color-primary);
 }
 
-/* Nežen fade ob menjavi namiga (remount prek key). prefers-reduced-motion ureja globalni clamp v index.css. */
+.progress__hint-button {
+  border: 1px solid var(--color-border-soft);
+  border-radius: 7px;
+  padding: 5px 8px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.progress__hint-button:hover {
+  border-color: var(--color-primary);
+}
+
+.progress__hint-button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .progress__hint-text {
-  animation: progress-hint-in 220ms ease-out;
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
-@keyframes progress-hint-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* --- Naslov + skupni števec --- */
 .progress__head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 8px;
+}
+
+.progress__heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.progress__stage-index {
+  color: var(--color-text-subtle);
+  font-size: 0.76rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 .progress__title {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--color-text);
 }
 
 .progress__count {
-  font-size: 0.85rem;
+  flex-shrink: 0;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--color-text-muted);
 }
 
-/* --- Enotna vrstica napredka: zvezno polnjenje čez vse stopnje --- */
+.progress__objective {
+  margin: 8px 0 12px;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
 .progress__track {
   position: relative;
-  height: 8px;
+  height: 6px;
   border-radius: 999px;
   background-color: var(--color-border-soft);
   overflow: hidden;
@@ -77,38 +126,47 @@
   transition: width 500ms ease;
 }
 
-/* Meja med stopnjama – bela zareza; ko polnilo pride do nje, je stopnja zaključena. */
 .progress__tick {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 2px;
+  width: 1px;
   margin-left: -1px;
   background-color: var(--color-surface);
 }
 
-/* --- Sekcije stopenj (široke sorazmerno s številom snovi; brez razmika, da se robovi ujemajo z zarezami) --- */
+.progress__overall {
+  margin: 5px 0 0;
+  color: var(--color-text-subtle);
+  font-size: 0.68rem;
+  text-align: right;
+}
+
 .progress__stages {
-  display: flex;
-  margin-top: 8px;
-}
-
-.progress__stage {
-  flex-basis: 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 0 8px;
-}
-
-.progress__stage + .progress__stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border-soft);
   border-left: 1px solid var(--color-border-soft);
 }
 
+.progress__stage {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 8px;
+  border-right: 1px solid var(--color-border-soft);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
 .progress__stage-name {
-  font-size: 0.66rem;
-  line-height: 1.25;
+  min-width: 0;
+  font-size: 0.65rem;
+  line-height: 1.3;
   font-weight: 700;
   color: var(--color-text-subtle);
   overflow: hidden;
@@ -117,12 +175,12 @@
 }
 
 .progress__stage-count {
-  font-size: 0.72rem;
+  flex-shrink: 0;
+  font-size: 0.65rem;
   font-weight: 700;
   color: var(--color-text-subtle);
 }
 
-/* Dosežene stopnje temnejše, trenutna poudarjena (modra). */
 .progress__stage--done .progress__stage-name,
 .progress__stage--done .progress__stage-count {
   color: var(--color-text-muted);
@@ -133,22 +191,21 @@
   color: var(--color-primary);
 }
 
-/* --- Oznake snovi trenutne stopnje --- */
 .progress__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
   margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .progress__chip {
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.68rem;
   font-weight: 700;
-  border: 1.5px solid var(--color-border-soft);
+  border: 1px solid var(--color-border-soft);
 }
 
 .progress__chip--found {
@@ -159,4 +216,20 @@
 
 .progress__chip--todo {
   color: var(--color-text-subtle);
+}
+
+@media (max-width: 760px) {
+  .progress-island {
+    top: auto;
+    right: 12px;
+    bottom: 84px;
+    left: 12px;
+    width: auto;
+    max-height: min(42vh, 330px);
+    padding: 12px;
+  }
+
+  .progress__eyebrow {
+    margin-bottom: 8px;
+  }
 }

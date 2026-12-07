@@ -45,11 +45,12 @@ function TrashButton({ isDragging = false }) {
       ref={setNodeRef}
       type="button"
       className={className}
-      aria-label="Koš – povleci element sem za brisanje"
+      aria-label="Odstrani element – povleci sem za brisanje"
     >
       <span className="trash-island__icon">
         <TrashIcon />
       </span>
+      <span className="trash-island__label">Odstrani</span>
     </button>
   )
 }

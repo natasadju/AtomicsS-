@@ -29,6 +29,7 @@ function AtomChip({ symbol, name, group, isNew }) {
       {...attributes}
     >
       {symbol}
+      <span className="atom-chip__name">{name}</span>
     </button>
   )
 }
@@ -36,9 +37,16 @@ function AtomChip({ symbol, name, group, isNew }) {
 // Zaklenjen atom: siv, dotted, ni vlečljiv.
 function LockedChip({ symbol, name }) {
   return (
-    <div className="atom-chip atom-chip--locked" aria-label={`${name} – zaklenjeno`}>
+    <button
+      type="button"
+      disabled
+      className="atom-chip atom-chip--locked"
+      title={`${name} – zaklenjeno`}
+      aria-label={`${name} – zaklenjeno`}
+    >
       {symbol}
-    </div>
+      <span className="atom-chip__name">{name}</span>
+    </button>
   )
 }
 
@@ -57,7 +65,13 @@ function AtomBar({ inventory = [], allUnlocked = false, onToggleUnlockAll }) {
   }
 
   return (
-    <div className="island atom-bar">
+    <aside className="island atom-bar" aria-labelledby="atom-bar-title">
+      <div className="atom-bar__heading">
+        <span id="atom-bar-title" className="atom-bar__title">ELEMENTI</span>
+        <span className="atom-bar__count">
+          {orderedAtoms.filter((atom) => allUnlocked || inventory.includes(atom.symbol)).length} / {orderedAtoms.length}
+        </span>
+      </div>
       <div className="atom-bar__row">
         {orderedAtoms.map((atom) =>
           allUnlocked || inventory.includes(atom.symbol) ? (
@@ -69,17 +83,17 @@ function AtomBar({ inventory = [], allUnlocked = false, onToggleUnlockAll }) {
       </div>
 
       {/* Toggle "odkleni vse atome" – ročni bližnjica za odklepanje vseh atomov (npr. za testiranje). */}
-      <span className="atom-bar__divider" aria-hidden="true" />
       <label className="atom-bar__toggle" title="Odkleni vse atome">
         <input
           type="checkbox"
           checked={allUnlocked}
           onChange={(event) => onToggleUnlockAll?.(event.target.checked)}
-          aria-label="Odkleni vse atome"
+          aria-label="Prosti način – odkleni vse atome"
         />
         <span className="atom-bar__toggle-track" aria-hidden="true" />
+        <span className="atom-bar__toggle-label">Prosti način</span>
       </label>
-    </div>
+    </aside>
   )
 }
 

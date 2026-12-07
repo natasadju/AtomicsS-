@@ -30,7 +30,7 @@ export const ACHIEVEMENTS = [
   {
     id: 'vse-snovi',
     title: 'Kemik',
-    description: 'Odkrij vseh 19 snovi.',
+    description: 'Odkrij vse snovi vseh stopenj.',
     check: ({ progress }) => progress.discoveredCount === progress.total,
   },
   {

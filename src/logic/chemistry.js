@@ -1,6 +1,12 @@
 // Srednješolska kemija iz podatkov v data/chemistry.js: sestava, molska masa, ΔEN, oksidacijska števila.
 // Čiste funkcije brez Reacta in brez uvoza JSON-a, zato jih testiramo v Node.js.
-import { ATOM_FACTS, IONIC_EN_THRESHOLD, SHAPE_LABEL, SUBSTANCE_FACTS } from '../data/chemistry.js'
+import {
+  ATOM_FACTS,
+  EN_RULE_EXCEPTIONS,
+  IONIC_EN_THRESHOLD,
+  SHAPE_LABEL,
+  SUBSTANCE_FACTS,
+} from '../data/chemistry.js'
 
 /**
  * Iz ID-ja snovi (ASCII formula, npr. 'H2SO4', 'Ca(OH)2') naredi sestavo { simbol: število }.
@@ -63,6 +69,7 @@ export function electronegativityDifference(substanceId) {
 }
 
 // Napoved vrste vezi iz ΔEN: nad 1,7 ionska, sicer kovalentna.
+// Pravilo je poenostavitev; izjeme (npr. amonijeve soli) so v EN_RULE_EXCEPTIONS.
 export function predictBond(substanceId) {
   const difference = electronegativityDifference(substanceId)
   if (difference == null) return null
@@ -80,6 +87,8 @@ export function getChemistryFacts(substanceId) {
     molarMass: molarMass(substanceId),
     electronegativityDifference: electronegativityDifference(substanceId),
     predictedBond: predictBond(substanceId),
+    // Razlaga, kadar pravilo ΔEN ne velja (sicer null).
+    enRuleException: EN_RULE_EXCEPTIONS[substanceId] ?? null,
   }
 }
 

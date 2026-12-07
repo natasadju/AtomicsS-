@@ -30,7 +30,8 @@ export const SHAPE_LABEL = {
 
 // Snovi (brez fragmentov, ki so nestabilni delci):
 //   shape            – ključ iz SHAPE_LABEL; null, kjer ni ene preproste oblike (H₂O₂)
-//                      pri H₂SO₄ velja oblika okoli osrednjega atoma S
+//                      pri kislinah (H₂SO₄, H₂CO₃, HNO₃) velja oblika okoli osrednjega atoma S, C ali N
+//                      spojine z ionom NH₄⁺, CO₃²⁻ ali HCO₃⁻ so ionske (kristalna mreža)
 //   oxidationNumbers – oksidacijsko število vsakega elementa v snovi
 export const SUBSTANCE_FACTS = {
   // --- Stopnja 1: molekule elementov ---
@@ -46,12 +47,17 @@ export const SUBSTANCE_FACTS = {
   NH3: { shape: 'trigonal-pyramidal', oxidationNumbers: { N: -3, H: 1 } },
   CO: { shape: 'linear', oxidationNumbers: { C: 2, O: -2 } },
   CO2: { shape: 'linear', oxidationNumbers: { C: 4, O: -2 } },
+  NO: { shape: 'linear', oxidationNumbers: { N: 2, O: -2 } },
+  NO2: { shape: 'bent', oxidationNumbers: { N: 4, O: -2 } },
 
   // --- Stopnja 3: ionske spojine ---
   NaCl: { shape: 'lattice', oxidationNumbers: { Na: 1, Cl: -1 } },
   MgO: { shape: 'lattice', oxidationNumbers: { Mg: 2, O: -2 } },
   CaO: { shape: 'lattice', oxidationNumbers: { Ca: 2, O: -2 } },
   MgCl2: { shape: 'lattice', oxidationNumbers: { Mg: 2, Cl: -1 } },
+  CaCl2: { shape: 'lattice', oxidationNumbers: { Ca: 2, Cl: -1 } },
+  CaCO3: { shape: 'lattice', oxidationNumbers: { Ca: 2, C: 4, O: -2 } },
+  NH4Cl: { shape: 'lattice', oxidationNumbers: { N: -3, H: 1, Cl: -1 } },
 
   // --- Stopnja 4: kisline in baze (+ SO₃, ki ne šteje v napredek) ---
   H2O2: { shape: null, oxidationNumbers: { H: 1, O: -1 } },
@@ -60,7 +66,20 @@ export const SUBSTANCE_FACTS = {
   H2SO4: { shape: 'tetrahedral', oxidationNumbers: { H: 1, S: 6, O: -2 } },
   NaOH: { shape: 'lattice', oxidationNumbers: { Na: 1, O: -2, H: 1 } },
   'Ca(OH)2': { shape: 'lattice', oxidationNumbers: { Ca: 2, O: -2, H: 1 } },
+  H2S: { shape: 'bent', oxidationNumbers: { H: 1, S: -2 } },
+  H2CO3: { shape: 'trigonal-planar', oxidationNumbers: { H: 1, C: 4, O: -2 } },
+  HNO3: { shape: 'trigonal-planar', oxidationNumbers: { H: 1, N: 5, O: -2 } },
+  NaHCO3: { shape: 'lattice', oxidationNumbers: { Na: 1, H: 1, C: 4, O: -2 } },
+  NH4HCO3: { shape: 'lattice', oxidationNumbers: { N: -3, H: 1, C: 4, O: -2 } },
 }
 
 // Meja med kovalentno in ionsko vezjo (razlika elektronegativnosti po Paulingu).
 export const IONIC_EN_THRESHOLD = 1.7
+
+// Snovi, pri katerih pravilo ΔEN > 1,7 ne napove prave vrste vezi, z razlago za učenca.
+export const EN_RULE_EXCEPTIONS = {
+  NH4Cl:
+    'Ionska spojina brez kovine: amonijev ion NH₄⁺ je večatomni kation, v katerem so atomi povezani kovalentno.',
+  NH4HCO3:
+    'Ionska spojina iz dveh večatomnih ionov (NH₄⁺ in HCO₃⁻); vezi znotraj ionov so kovalentne.',
+}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { DndContext, DragOverlay, pointerWithin } from '@dnd-kit/core'
+import { DndContext, DragOverlay, pointerWithin, rectIntersection } from '@dnd-kit/core'
 import { snapCenterToCursor } from '@dnd-kit/modifiers'
 import Molecule from '../components/Molecule.jsx'
 import Infobox from '../components/Infobox.jsx'
@@ -23,6 +23,8 @@ import { atoms, getFeatured } from '../logic/gameData.js'
 import './SandboxPage.css'
 
 const metalSymbols = new Set(atoms.filter((atom) => atom.group === 'kovina').map((atom) => atom.symbol))
+const collisionDetection = (args) =>
+    args.pointerCoordinates ? pointerWithin(args) : rectIntersection(args)
 
 // Reaktanta (ki ju reducer odstrani s platna) se kot duhova zlijeta v cilj,
 // produkti pa zrastejo iz te točke.
@@ -176,16 +178,53 @@ function SandboxPage() {
 
     // z palete atom sledi kazalcu; molekula s platna pa ohrani odmik od točke prijema
     const overlayModifiers = dragged?.fromPalette ? [snapCenterToCursor] : []
+    const getDragName = (active) =>
+        getSubstance(active.data.current?.substanceId)?.name ?? 'Delec'
+    const accessibility = {
+        screenReaderInstructions: {
+            draggable:
+                'Za premik pritisni preslednico ali Enter. Premikaj s puščicami, znova pritisni preslednico ali Enter za odložitev, Escape pa za preklic. Za povezavo uporabi gumba Poveži pri dveh delcih.',
+        },
+        announcements: {
+            onDragStart({ active }) {
+                return `${getDragName(active)} izbran. Za premik uporabi puščice.`
+            },
+            onDragOver({ active, over }) {
+                if (!over) return `${getDragName(active)} ni nad ciljnim območjem.`
+                if (over.id === SANDBOX_ID) return `${getDragName(active)} nad platnom.`
+                if (over.id === TRASH_ID) return `${getDragName(active)} nad košem.`
+                return undefined
+            },
+            onDragEnd({ active, over }) {
+                const name = getDragName(active)
+                if (over?.id === SANDBOX_ID) return `${name} odložen na platno.`
+                if (over?.id === TRASH_ID && active.data.current?.canvasId) {
+                    return `${name} odstranjen s platna.`
+                }
+                if (over?.id === TRASH_ID) {
+                    return `${name} ni dodan; koš odstrani samo delce s platna.`
+                }
+                return `Premik delca ${name} preklican.`
+            },
+            onDragCancel({ active }) {
+                return `Premik delca ${getDragName(active)} preklican.`
+            },
+        },
+    }
 
     return (
         <>
             <DndContext
-                collisionDetection={pointerWithin}
+                accessibility={accessibility}
+                collisionDetection={collisionDetection}
                 onDragStart={handleDragStart}
                 onDragEnd={handleDragEnd}
                 onDragCancel={() => setDragged(null)}
             >
-                <div className="sandbox-page">
+                <main className="sandbox-page">
+                    <a className="skip-link" href="#sandbox-canvas">
+                        Preskoči na delovno platno
+                    </a>
                     {/* Platno čez cel zaslon */}
                     <Sandbox
                         items={canvas}
@@ -193,6 +232,7 @@ function SandboxPage() {
                         fusion={fusion}
                         liftedId={liftedId}
                         onBond={handleBond}
+                        onRemove={removeFromCanvas}
                         onRejectEnd={() => setLastBond(null)}
                     />
 
@@ -214,7 +254,7 @@ function SandboxPage() {
                         hasUnseen={unseenAchievements.length > 0}
                         onClick={() => setEducationOpen(true)}
                     />
-                </div>
+                </main>
 
                 <DragOverlay modifiers={overlayModifiers} dropAnimation={null}>
                     {dragged && (

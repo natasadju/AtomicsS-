@@ -1,11 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { createCombiner, recipeKey } from './combine.js'
+import { existsSync, readFileSync } from 'node:fs'
+import { createCombiner, parseFormula, recipeKey } from './combine.js'
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const atoms = load('../data/atoms.json')
 const molecules = load('../data/molecules.json')
+const featured = load('../data/featured.json')
 const data = {
   atoms,
   substances: molecules.substances,
@@ -66,6 +67,12 @@ test('countAtoms pravilno prešteje atome, tudi z oklepaji', () => {
   assert.deepEqual(countAtoms('H₂SO₄'), { H: 2, S: 1, O: 4 })
 })
 
+test('parseFormula podpira indekse in oklepaje', () => {
+  assert.deepEqual(parseFormula('Ca(OH)₂'), { Ca: 1, O: 2, H: 2 })
+  assert.deepEqual(parseFormula('H₂SO₄'), { H: 2, S: 1, O: 4 })
+  assert.throws(() => parseFormula('Ca(OH'))
+})
+
 test('vsak recept ohranja atome (zakon o ohranitvi mase)', () => {
   for (const { reactants, products } of molecules.recipes) {
     assert.deepEqual(
@@ -76,8 +83,8 @@ test('vsak recept ohranja atome (zakon o ohranitvi mase)', () => {
   }
 })
 
-test('v igri je 46 receptov z veljavnim tipom', () => {
-  assert.equal(molecules.recipes.length, 46)
+test('v igri je 58 receptov z veljavnim tipom', () => {
+  assert.equal(molecules.recipes.length, 58)
   for (const r of molecules.recipes) assert.ok(['elementary', 'net'].includes(r.type), r.reactants.join('+'))
 })
 
@@ -125,6 +132,39 @@ test('kisli dež: SO₂ + O → SO₃, SO₃ + H₂O → H₂SO₄', () => {
   assert.equal(combine('SO2', 'H2O2').product.id, 'H2SO4')
 })
 
+test('apno veže ogljikov dioksid v kalcijev karbonat', () => {
+  const result = combine('CaO', 'CO2')
+  assert.deepEqual(ids(result), ['CaCO3'])
+  assert.equal(result.type, 'net')
+  assert.equal(countsInProgress('CaCO3'), true)
+})
+
+test('nove spojine nastanejo z dostopnimi in uravnoteženimi recepti', () => {
+  assert.equal(combine('Ca', 'Cl2').product.id, 'CaCl2')
+  assert.equal(combine('NH3', 'HCl').product.id, 'NH4Cl')
+  assert.equal(combine('CO2', 'H2O').product.id, 'H2CO3')
+  assert.equal(combine('S', 'H2').product.id, 'H2S')
+  assert.equal(combine('NaOH', 'CO2').product.id, 'NaHCO3')
+  assert.equal(combine('Na', 'OH').product.id, 'NaOH')
+  assert.equal(combine('NH3', 'H2CO3').product.id, 'NH4HCO3')
+  assert.deepEqual(ids(combine('NH4HCO3', 'NaCl')), ['NaHCO3', 'NH4Cl'])
+  assert.deepEqual(ids(combine('N', 'O2')), ['NO', 'O'])
+  assert.equal(combine('NO', 'O').product.id, 'NO2')
+  assert.equal(combine('NO2', 'OH').product.id, 'HNO3')
+})
+
+test('nove strani laboratorijskega zvezka imajo sliko, vsebino in vire', () => {
+  for (const id of ['CaCO3', 'CaCl2', 'NH4Cl', 'H2CO3', 'H2S', 'NaHCO3', 'NH4HCO3', 'NO', 'NO2', 'HNO3']) {
+    const page = featured[id]
+    assert.ok(page?.intro, `${id}: intro`)
+    assert.ok(page?.sections?.length >= 2, `${id}: razlage`)
+    assert.ok(page?.process?.steps?.length, `${id}: potek nastanka`)
+    assert.ok(page?.facts?.length >= 3, `${id}: podatki`)
+    assert.ok(page?.sources?.length >= 2, `${id}: viri`)
+    assert.ok(existsSync(new URL(`../../public${page.image.src}`, import.meta.url)), `${id}: slika`)
+  }
+})
+
 test('combine sprejme tudi objekte (atom, snov, element na platnu)', () => {
   assert.equal(combine({ symbol: 'H' }, { substanceId: 'Cl' }).product.id, 'HCl')
   assert.equal(combine({ id: 'OH' }, 'H').product.name, 'voda')
@@ -149,7 +189,7 @@ test('explainRejection: posebna razlaga, kovine, splošno besedilo', () => {
   assert.match(explainRejection('C', 'H2'), /4 vodike/)
   assert.match(explainRejection('Na', 'Na'), /kovinsko mrežo/)
   assert.match(explainRejection('Mg', 'Ca'), /kovinsko mrežo/)
-  assert.equal(explainRejection('OH', 'Na'), 'Ti delci ne tvorijo stabilne snovi.')
+  assert.equal(explainRejection('OH', 'N2'), 'Ti delci ne tvorijo stabilne snovi.')
   assert.equal(explainRejection('H', 'H'), null)
 })
 
@@ -157,12 +197,13 @@ test('zavrnjene kombinacije niso hkrati recepti', () => {
   for (const { reactants } of molecules.rejections) assert.equal(combine(...reactants), null)
 })
 
-test('19 snovi šteje v napredek, po stopnjah 4 / 6 / 4 / 5', () => {
+test('29 snovi šteje v napredek, po stopnjah 4 / 8 / 7 / 10', () => {
   const counted = allSubstances.filter((s) => countsInProgress(s.id))
-  assert.equal(counted.length, 19)
+  assert.equal(counted.length, 29)
   const perLevel = [1, 2, 3, 4].map((l) => counted.filter((s) => s.level === l).length)
-  assert.deepEqual(perLevel, [4, 6, 4, 5])
+  assert.deepEqual(perLevel, [4, 8, 7, 10])
   assert.equal(countsInProgress('SO3'), false)
+  for (const id of ['CaCO3', 'CaCl2', 'NH4Cl', 'H2CO3', 'H2S', 'NaHCO3', 'NH4HCO3', 'NO', 'NO2', 'HNO3']) assert.equal(countsInProgress(id), true)
   assert.equal(countsInProgress('OH'), false)
 })
 
@@ -206,4 +247,8 @@ test('neveljavni podatki vržejo napako', () => {
   assert.throws(() =>
     createCombiner({ ...data, rejections: [{ reactants: ['H', 'H'], reason: 'x' }] }),
   )
+  assert.throws(() => createCombiner({
+    ...data,
+    recipes: [{ reactants: ['H', 'H'], products: ['O2'] }],
+  }), /ne ohranja atomov/)
 })

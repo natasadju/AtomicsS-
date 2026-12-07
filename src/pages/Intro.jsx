@@ -56,7 +56,7 @@ function Intro() {
       </div>
 
       <main className="intro-content">
-        <p className="intro-overline">Učna igra za 8. razred</p>
+        <p className="intro-overline">Učna igra za srednjo šolo</p>
         <h1 className="intro-title">Kemija – uvod v molekule in elemente</h1>
         <p className="intro-group">
           <span className="intro-group-line" aria-hidden="true" />

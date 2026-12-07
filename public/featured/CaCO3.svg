@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="APNENEC IN KALCIT">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#14283b"/><stop offset="1" stop-color="#243e50"/></linearGradient><radialGradient id="glow"><stop stop-color="#9ac6dc" stop-opacity=".35"/><stop offset="1" stop-color="#9ac6dc" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" rx="26" fill="url(#bg)"/><circle cx="170" cy="220" r="180" fill="url(#glow)"/>
+<text x="38" y="46" fill="#b9cada" font-family="system-ui,sans-serif" font-size="16" letter-spacing="3">ATOMICS · LABORATORIJSKI ZVEZEK</text>
+<path d="M80 240 C95 160 185 135 235 190 C280 240 235 295 180 285 C135 277 130 225 160 205 C185 188 214 205 210 230" fill="none" stroke="#f2d89b" stroke-width="10" stroke-linecap="round"/><path d="M58 286 Q160 255 265 286" stroke="#d7c7a2" stroke-width="9" fill="none"/>
+<text x="350" y="142" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="700" font-size="31">APNENEC IN KALCIT</text>
+<text x="352" y="180" fill="#9ac6dc" font-family="system-ui,sans-serif" font-size="18">apnenec</text>
+<rect x="350" y="214" width="255" height="68" rx="15" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".22"/>
+<text x="368" y="255" fill="#ffffff" font-family="system-ui,sans-serif" font-size="18">CaO + CO₂ → CaCO₃</text>
+</svg>

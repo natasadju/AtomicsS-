@@ -1,6 +1,8 @@
+/* Nad gumbom s točkami (spodaj na sredini). */
 .achievement-toast {
-  top: 100px;
-  right: 24px;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 15;
   width: min(300px, calc(100vw - 48px));
   display: flex;
@@ -63,21 +65,22 @@
   outline-offset: 2px;
 }
 
-/* Pod gumbom za izzive, ki je na ožjih zaslonih pod vrstico z atomi. */
-@media (max-width: 960px) {
+/* Na ozkih zaslonih je nad gumbom napredek, zato gre obvestilo na vrh (le za nekaj sekund). */
+@media (max-width: 760px) {
   .achievement-toast {
-    top: 160px;
+    top: 12px;
+    bottom: auto;
   }
 }
 
 @keyframes achievement-in {
   from {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translate(-50%, 12px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(-50%, 0);
   }
 }
 

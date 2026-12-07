@@ -6,15 +6,15 @@ import { STAGES } from '../data/stages.js'
 const [stage1, stage2, stage3, stage4] = STAGES.map((s) => s.substances)
 const approx = (a, b) => assert.ok(Math.abs(a - b) < 0.001, `${a} ≈ ${b}`)
 
-test('skupno število štetih snovi je 19', () => {
-  assert.equal(TOTAL_COUNTED, 19)
+test('skupno število štetih snovi je 29', () => {
+  assert.equal(TOTAL_COUNTED, 29)
 })
 
-test('procent = odkrite / 19 * 100 pri 0, 1, 7 in 19 odkritih', () => {
+test('procent = odkrite / 29 * 100 pri 0, 1, 7 in 29 odkritih', () => {
   const all = STAGES.flatMap((s) => s.substances)
   approx(getProgress([]).percent, 0)
-  approx(getProgress(all.slice(0, 1)).percent, (1 / 19) * 100)
-  approx(getProgress(all.slice(0, 7)).percent, (7 / 19) * 100)
+  approx(getProgress(all.slice(0, 1)).percent, (1 / 29) * 100)
+  approx(getProgress(all.slice(0, 7)).percent, (7 / 29) * 100)
   approx(getProgress(all).percent, 100)
 })
 
@@ -42,7 +42,7 @@ test('stopnja 2: 5/6 še NI prehod, 6/6 JE', () => {
   assert.equal(six.stage, 3)
 })
 
-test('stopnja 3: 4/4 preklopi na stopnjo 4', () => {
+test('stopnja 3: vse ionske spojine preklopijo na stopnjo 4', () => {
   const ids = [...stage1, ...stage2, ...stage3]
   assert.equal(getProgress(ids).stage, 4)
 })
@@ -81,4 +81,17 @@ test('stopnje nosijo podatke o odklepanju atomov', () => {
     ['Na', 'Mg', 'Ca'],
     ['S'],
   ])
+
+test('nove spojine so v svojih kategorijah', () => {
+  assert.ok(stage3.includes('CaCO3'))
+  assert.ok(stage3.includes('CaCl2'))
+  assert.ok(stage3.includes('NH4Cl'))
+  assert.ok(stage4.includes('H2CO3'))
+  assert.ok(stage4.includes('H2S'))
+  assert.ok(stage4.includes('NaHCO3'))
+  assert.ok(stage4.includes('NH4HCO3'))
+  assert.ok(stage2.includes('NO'))
+  assert.ok(stage2.includes('NO2'))
+  assert.ok(stage4.includes('HNO3'))
+})
 })
