@@ -1,21 +1,21 @@
 import { STAGES } from '../data/stages.js'
 
-// Skupno število štetih snovi (19). SO₃ in fragmenti niso v nobeni stopnji, zato se ne štejejo.
+// Skupno število štetih snovi (29). SO₃ in fragmenti niso v nobeni stopnji, zato se ne štejejo.
 export const TOTAL_COUNTED = STAGES.reduce((sum, stage) => sum + stage.substances.length, 0)
 
 /**
  * Izračuna napredek IZKLJUČNO iz seznama odkritih ID-jev (brez shranjenega stanja v reducerju).
  * Ker se odkritja le kopičijo, izračunana stopnja nikoli ne pade nazaj.
  *
- * Vrstica se polni enakomerno: vsaka odkrita snov izmed 19 prispeva enak delež (100/19 ≈ 5,3 %).
+ * Vrstica se polni enakomerno: vsaka odkrita snov izmed 29 prispeva enak delež (100/29 ≈ 3,45 %).
  * Na naslednjo stopnjo se preklopi šele, ko so odkrite VSE snovi trenutne stopnje (kumulativno).
  *
  * @param {string[]} discoveredIds – ID-ji odkritih snovi (fragmenti in SO₃ se preprosto ne ujemajo)
  * @returns {{
  *   stage: number,                 // trenutna stopnja 1–4
- *   percent: number,               // procent vrstice = odkrite / 19 * 100 (zvezno)
+ *   percent: number,               // procent vrstice = odkrite / 29 * 100 (zvezno)
  *   discoveredCount: number,       // skupaj odkritih štetih snovi
- *   total: number,                 // 19
+ *   total: number,                 // 29
  *   stages: Array<{ name, substances, unlocks, discovered, discoveredCount, total }>
  * }}
  */

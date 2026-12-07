@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="CO₂ V VODI">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#14283b"/><stop offset="1" stop-color="#243e50"/></linearGradient><radialGradient id="glow"><stop stop-color="#a9e4f2" stop-opacity=".35"/><stop offset="1" stop-color="#a9e4f2" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" rx="26" fill="url(#bg)"/><circle cx="170" cy="220" r="180" fill="url(#glow)"/>
+<text x="38" y="46" fill="#b9cada" font-family="system-ui,sans-serif" font-size="16" letter-spacing="3">ATOMICS · LABORATORIJSKI ZVEZEK</text>
+<path d="M65 225 Q170 210 270 230 L250 300 Q165 322 82 298 Z" fill="#d2f3ff" opacity=".75" stroke="#ffffff" stroke-width="5"/><circle cx="115" cy="200" r="16" fill="none" stroke="#d6f7ff" stroke-width="5"/><circle cx="170" cy="165" r="25" fill="none" stroke="#d6f7ff" stroke-width="5"/><circle cx="224" cy="200" r="12" fill="none" stroke="#d6f7ff" stroke-width="5"/><circle cx="155" cy="250" r="10" fill="#ffffff"/><circle cx="205" cy="270" r="7" fill="#ffffff"/>
+<text x="350" y="142" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="700" font-size="31">CO₂ V VODI</text>
+<text x="352" y="180" fill="#a9e4f2" font-family="system-ui,sans-serif" font-size="18">gazirana voda</text>
+<rect x="350" y="214" width="255" height="68" rx="15" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".22"/>
+<text x="368" y="255" fill="#ffffff" font-family="system-ui,sans-serif" font-size="18">CO₂ + H₂O ⇌ H₂CO₃</text>
+</svg>

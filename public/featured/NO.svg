@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="DUŠIKOV OKSID">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#14283b"/><stop offset="1" stop-color="#243e50"/></linearGradient><radialGradient id="glow"><stop stop-color="#9fd3e8" stop-opacity=".35"/><stop offset="1" stop-color="#9fd3e8" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" rx="26" fill="url(#bg)"/><circle cx="180" cy="220" r="180" fill="url(#glow)"/>
+<text x="38" y="46" fill="#b9cada" font-family="system-ui,sans-serif" font-size="16" letter-spacing="3">ATOMICS · LABORATORIJSKI ZVEZEK</text>
+<path d="M65 280 Q92 200 138 185 Q119 130 175 85 Q175 150 215 160 Q246 120 236 75 Q312 161 286 230 Q273 290 185 300 Z" fill="#ffd07c" stroke="#fff" stroke-width="5"/><path d="M145 285 Q155 230 193 205 Q190 250 220 270 Z" fill="#ff9e59"/>
+<text x="350" y="142" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="700" font-size="29">DUŠIKOV OKSID</text>
+<text x="352" y="180" fill="#9fd3e8" font-family="system-ui,sans-serif" font-size="18">reaktiven radikal</text>
+<rect x="350" y="214" width="255" height="68" rx="15" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".22"/>
+<text x="368" y="255" fill="#ffffff" font-family="system-ui,sans-serif" font-size="18">N + O₂ → NO + O</text>
+</svg>

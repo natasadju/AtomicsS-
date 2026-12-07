@@ -269,7 +269,7 @@
       "description": "Sestavljata ga natrijev ion Na⁺ in hidroksidni ion OH⁻, ki ju drži skupaj ionska vez. Je močna, jedka baza. Nastane, ko natrij burno reagira z vodo; pri tem se sprošča vodik.",
       "foundIn": "V naravi ga ni, pridobivajo ga industrijsko.",
       "uses": "Izdelava mila, čistila za odtoke, izdelava papirja.",
-      "hint": "Poskusi natrij združiti z vodo."
+      "hint": "Natrijev hidroksid nastane, ko se natrij poveže z vodo (Na + H₂O) ali z radikalom OH (Na + OH)."
     },
     {
       "id": "Ca(OH)2",
@@ -384,64 +384,845 @@
       "freeElectrons": 1,
       "description": "Dušik je vezan z dvema vodikoma in ima še 1 prost elektron. Ko se veže še tretji vodik, nastane amoniak. Po njem se imenuje amino skupina.",
       "foundIn": "V ozračju in plamenih, ko razpada amoniak."
+    },
+    {
+      "id": "CaCO3",
+      "formula": "CaCO₃",
+      "name": "kalcijev karbonat",
+      "level": 3,
+      "kind": "compound",
+      "bond": "ionic",
+      "bondOrder": null,
+      "polarity": null,
+      "acidBase": null,
+      "description": "Kalcijev karbonat je ionska spojina iz ionov Ca²⁺ in CO₃²⁻. V naravi ga najdemo predvsem v apnencu, kredi in marmorju.",
+      "foundIn": "Apnenec in kreda sta kamnini, ki vsebujeta veliko kalcijevega karbonata. Tudi lupine školjk so pretežno iz CaCO₃.",
+      "uses": "Uporablja se za izdelavo cementa in apna, v gradbeništvu ter za nevtralizacijo kislih tal.",
+      "hint": "Apno reagira z ogljikovim dioksidom: združi CaO in CO₂."
+    },
+    {
+      "id": "CaCl2",
+      "formula": "CaCl₂",
+      "name": "kalcijev klorid",
+      "level": 3,
+      "kind": "compound",
+      "bond": "ionic",
+      "bondOrder": null,
+      "polarity": null,
+      "acidBase": null,
+      "description": "Kalcijev klorid je ionska spojina iz ionov Ca²⁺ in dveh kloridnih ionov Cl⁻. Je bela trdna snov, ki dobro veže vodo.",
+      "foundIn": "V majhnih količinah je v morski vodi in mineralnih nahajališčih. Nastane tudi pri nekaterih industrijskih postopkih.",
+      "uses": "Uporablja se za sušenje, posipanje cest pozimi in zmanjševanje prašenja.",
+      "hint": "Kalcij odda dva elektrona, vsak atom klora pa sprejme enega. Poskusi Ca združiti s Cl₂."
+    },
+    {
+      "id": "NH4Cl",
+      "formula": "NH₄Cl",
+      "name": "amonijev klorid",
+      "level": 3,
+      "kind": "compound",
+      "bond": "ionic",
+      "bondOrder": null,
+      "polarity": null,
+      "acidBase": null,
+      "description": "Amonijev klorid je ionska spojina iz amonijevega iona NH₄⁺ in kloridnega iona Cl⁻. Med njima deluje elektrostatska privlačnost.",
+      "foundIn": "V naravi se pojavlja v vulkanskih območjih, pogosteje pa ga pridobivamo z nevtralizacijo amoniaka s klorovodikovo kislino.",
+      "uses": "Uporablja se v gnojilih, suhih baterijah in pri spajkanju kovin.",
+      "hint": "Združi amoniak NH₃ s klorovodikom HCl."
+    },
+    {
+      "id": "H2CO3",
+      "formula": "H₂CO₃",
+      "name": "ogljikova kislina",
+      "level": 4,
+      "kind": "compound",
+      "bond": "covalent",
+      "bondOrder": null,
+      "polarity": "polar",
+      "acidBase": "acid",
+      "description": "Ogljikova kislina nastane, ko se ogljikov dioksid raztopi v vodi. Je šibka in nestabilna kislina, ki v raztopini deloma razpade nazaj v CO₂ in H₂O.",
+      "foundIn": "V majhnih količinah je v naravni in gazirani vodi ter v dežnih kapljicah, ki raztapljajo ogljikov dioksid iz zraka.",
+      "uses": "Pomembna je pri uravnavanju kislosti naravnih voda in pri nastanku karbonatnih kamnin.",
+      "hint": "Ogljikov dioksid reagira z vodo. Poskusi združiti CO₂ in H₂O."
+    },
+    {
+      "id": "H2S",
+      "formula": "H₂S",
+      "name": "vodikov sulfid",
+      "level": 4,
+      "kind": "compound",
+      "bond": "covalent",
+      "bondOrder": 1,
+      "polarity": "polar",
+      "acidBase": "acid",
+      "description": "Vodikov sulfid je strupen plin z vonjem po gnilih jajcih. Molekulo sestavljajo dva vodikova in en žveplov atom, povezana z enojnima kovalentnima vezema.",
+      "foundIn": "Nastaja pri razkrajanju organskih snovi brez kisika. Pojavlja se tudi v vulkanskih plinih, vročih vrelcih in zemeljskem plinu.",
+      "uses": "Uporablja se kot surovina v kemijski industriji, na primer pri pridobivanju žvepla.",
+      "hint": "Pri segrevanju žveplo reagira z vodikom. Poskusi združiti S in H₂."
+    },
+    {
+      "id": "NaHCO3",
+      "formula": "NaHCO₃",
+      "name": "natrijev hidrogenkarbonat",
+      "level": 4,
+      "kind": "compound",
+      "bond": "ionic",
+      "bondOrder": null,
+      "polarity": null,
+      "acidBase": "base",
+      "description": "Natrijev hidrogenkarbonat je ionska spojina iz ionov Na⁺ in HCO₃⁻. Hidrogenkarbonatni ion lahko sprejme ali odda proton, zato sodeluje v kislinsko-baznih reakcijah.",
+      "foundIn": "V naravi je v mineralu nahkolitu. Raztopljen je tudi v nekaterih mineralnih vodah.",
+      "uses": "Poznamo ga kot sodo bikarbono. Uporablja se pri peki, v nekaterih čistilih in za nevtralizacijo kislin.",
+      "hint": "Nastane iz NaOH in CO₂. Če NaOH še nimaš, najprej naredi NH₄HCO₃ iz NH₃ + H₂CO₃ in ga združi z NaCl."
+    },
+    {
+      "id": "NH4HCO3",
+      "formula": "NH₄HCO₃",
+      "name": "amonijev hidrogenkarbonat",
+      "level": 4,
+      "kind": "compound",
+      "bond": "ionic",
+      "bondOrder": null,
+      "polarity": null,
+      "acidBase": "base",
+      "description": "Amonijev hidrogenkarbonat je ionska spojina iz amonijevega iona NH₄⁺ in hidrogenkarbonatnega iona HCO₃⁻. Je bela kristalinična snov, ki se pri segrevanju razkraja.",
+      "foundIn": "Uporablja se predvsem kot surovina in v nekaterih postopkih za pripravo natrijevega hidrogenkarbonata.",
+      "uses": "Uporablja se v nekaterih pecilnih praških in pri pripravi drugih hidrogenkarbonatov.",
+      "hint": "Amoniak reagira z ogljikovo kislino. Nato amonijev hidrogenkarbonat združi z NaCl."
+    },
+    {
+      "id": "NO",
+      "formula": "NO",
+      "name": "dušikov oksid",
+      "level": 2,
+      "kind": "compound",
+      "bond": "covalent",
+      "bondOrder": 2,
+      "polarity": "polar",
+      "acidBase": null,
+      "freeElectrons": 1,
+      "description": "Dušikov oksid (NO), imenovan tudi dušikov monoksid, je brezbarven plin in reaktiven prosti radikal. Nastaja pri visokih temperaturah, na primer pri gorenju v motorjih.",
+      "foundIn": "V majhnih količinah nastaja v ozračju pri strelah, več pa ga nastane pri zgorevanju goriv v motorjih in elektrarnah.",
+      "uses": "V telesu deluje kot signalna molekula. V ozračju se hitro pretvarja v druge dušikove okside.",
+      "hint": "Pri visoki temperaturi dušik reagira s kisikom. Poskusi N + O₂."
+    },
+    {
+      "id": "NO2",
+      "formula": "NO₂",
+      "name": "dušikov dioksid",
+      "level": 2,
+      "kind": "compound",
+      "bond": "covalent",
+      "bondOrder": null,
+      "polarity": "polar",
+      "acidBase": null,
+      "freeElectrons": 1,
+      "description": "Dušikov dioksid (NO₂) je reaktiven, rjavkast plin z značilnim ostrim vonjem. Je pomemben onesnaževalec zraka in sodeluje pri nastanku kislih padavin.",
+      "foundIn": "Nastaja pri gorenju goriv in z oksidacijo dušikovega oksida v zraku.",
+      "uses": "Uporablja se pri izdelavi dušikove kisline in v nekaterih industrijskih postopkih.",
+      "hint": "Dušikov oksid se v zraku oksidira. V igri ga združi z atomom kisika: NO + O."
+    },
+    {
+      "id": "HNO3",
+      "formula": "HNO₃",
+      "name": "dušikova kislina",
+      "level": 4,
+      "kind": "compound",
+      "bond": "covalent",
+      "bondOrder": null,
+      "polarity": "polar",
+      "acidBase": "acid",
+      "description": "Dušikova kislina je močna in jedka kislina. Njena molekula vsebuje en atom vodika, en atom dušika in tri atome kisika.",
+      "foundIn": "V ozračju nastaja pri oksidaciji dušikovega dioksida. Razredčena je lahko prisotna v kislem dežju.",
+      "uses": "Uporablja se pri izdelavi gnojil, barvil in v kemijski industriji. Z njo ravnajo le ob ustreznih varnostnih ukrepih.",
+      "hint": "V ozračju se dušikov dioksid poveže s hidroksilnim radikalom: NO₂ + OH."
     }
   ],
   "recipes": [
-    {"reactants": ["H", "H"], "products": ["H2"], "type": "elementary", "note": "Rekombinacija atomov."},
-    {"reactants": ["O", "O"], "products": ["O2"], "type": "elementary"},
-    {"reactants": ["N", "N"], "products": ["N2"], "type": "elementary", "note": "Trojna vez je zelo močna, zato je N₂ skoraj nereaktiven."},
-    {"reactants": ["Cl", "Cl"], "products": ["Cl2"], "type": "elementary"},
-    {"reactants": ["H", "O"], "products": ["OH"], "type": "elementary"},
-    {"reactants": ["OH", "H"], "products": ["H2O"], "type": "elementary"},
-    {"reactants": ["H2", "O"], "products": ["OH", "H"], "type": "elementary", "note": "Ključni korak gorenja vodika."},
-    {"reactants": ["OH", "H2"], "products": ["H2O", "H"], "type": "elementary", "note": "Glavni korak, v katerem v plamenu nastane voda."},
-    {"reactants": ["H", "O2"], "products": ["OH", "O"], "type": "elementary", "note": "Najpomembnejša reakcija pri gorenju vodika."},
-    {"reactants": ["H2O", "O"], "products": ["OH", "OH"], "type": "elementary"},
-    {"reactants": ["OH", "OH"], "products": ["H2O2"], "type": "elementary", "note": "Realen nastanek vodikovega peroksida."},
-    {"reactants": ["H", "Cl"], "products": ["HCl"], "type": "elementary"},
-    {"reactants": ["H", "Cl2"], "products": ["HCl", "Cl"], "type": "elementary", "note": "Verižna reakcija klora z vodikom na svetlobi."},
-    {"reactants": ["Cl", "H2"], "products": ["HCl", "H"], "type": "elementary", "note": "Drugi korak iste verižne reakcije."},
-    {"reactants": ["H2", "Cl2"], "products": ["HCl", "HCl"], "type": "net", "note": "Šolska reakcija: H₂ + Cl₂ → 2 HCl."},
-    {"reactants": ["C", "H"], "products": ["CH"], "type": "elementary"},
-    {"reactants": ["CH", "H"], "products": ["CH2"], "type": "elementary"},
-    {"reactants": ["CH2", "H"], "products": ["CH3"], "type": "elementary"},
-    {"reactants": ["CH3", "H"], "products": ["CH4"], "type": "elementary"},
-    {"reactants": ["CH", "H2"], "products": ["CH2", "H"], "type": "elementary"},
-    {"reactants": ["CH2", "H2"], "products": ["CH3", "H"], "type": "elementary"},
-    {"reactants": ["CH3", "H2"], "products": ["CH4", "H"], "type": "elementary"},
-    {"reactants": ["N", "H"], "products": ["NH"], "type": "elementary"},
-    {"reactants": ["NH", "H"], "products": ["NH2"], "type": "elementary"},
-    {"reactants": ["NH2", "H"], "products": ["NH3"], "type": "elementary"},
-    {"reactants": ["NH", "H2"], "products": ["NH2", "H"], "type": "elementary"},
-    {"reactants": ["NH2", "H2"], "products": ["NH3", "H"], "type": "elementary"},
-    {"reactants": ["C", "O"], "products": ["CO"], "type": "elementary", "note": "Zgodi se v plamenu."},
-    {"reactants": ["C", "O2"], "products": ["CO", "O"], "type": "elementary", "note": "Nepopolno gorenje ogljika."},
-    {"reactants": ["CO", "O"], "products": ["CO2"], "type": "elementary"},
-    {"reactants": ["CO", "OH"], "products": ["CO2", "H"], "type": "elementary", "note": "Glavni način, kako v plamenu CO postane CO₂."},
-    {"reactants": ["CO", "O2"], "products": ["CO2", "O"], "type": "elementary", "note": "Počasna, a realna reakcija."},
-    {"reactants": ["Na", "Cl"], "products": ["NaCl"], "type": "elementary", "note": "V plinski fazi."},
-    {"reactants": ["Na", "Cl2"], "products": ["NaCl", "Cl"], "type": "elementary", "note": "»Harpunska« reakcija."},
-    {"reactants": ["Mg", "O"], "products": ["MgO"], "type": "elementary", "note": "V plinski fazi."},
-    {"reactants": ["Mg", "O2"], "products": ["MgO", "O"], "type": "net", "note": "Polovica šolske reakcije 2 Mg + O₂ → 2 MgO."},
-    {"reactants": ["Ca", "O"], "products": ["CaO"], "type": "elementary", "note": "V plinski fazi."},
-    {"reactants": ["Ca", "O2"], "products": ["CaO", "O"], "type": "net", "note": "Polovica šolske reakcije 2 Ca + O₂ → 2 CaO."},
-    {"reactants": ["Mg", "Cl2"], "products": ["MgCl2"], "type": "net"},
-    {"reactants": ["S", "O2"], "products": ["SO2"], "type": "net", "note": "Gorenje žvepla."},
-    {"reactants": ["SO2", "O"], "products": ["SO3"], "type": "elementary", "note": "Oksidacija v ozračju."},
-    {"reactants": ["SO3", "H2O"], "products": ["H2SO4"], "type": "elementary", "note": "Kisli dež in kontaktni postopek."},
-    {"reactants": ["SO2", "H2O2"], "products": ["H2SO4"], "type": "elementary", "note": "Glavna pot kislega dežja v oblačnih kapljicah."},
-    {"reactants": ["Na", "H2O"], "products": ["NaOH", "H"], "type": "net", "note": "Polovica šolske reakcije 2 Na + 2 H₂O → 2 NaOH + H₂."},
-    {"reactants": ["CaO", "H2O"], "products": ["Ca(OH)2"], "type": "net", "note": "Gašenje apna."},
-    {"reactants": ["NaOH", "HCl"], "products": ["NaCl", "H2O"], "type": "net", "note": "Nevtralizacija."}
+    {
+      "reactants": [
+        "H",
+        "H"
+      ],
+      "products": [
+        "H2"
+      ],
+      "type": "elementary",
+      "note": "Rekombinacija atomov."
+    },
+    {
+      "reactants": [
+        "O",
+        "O"
+      ],
+      "products": [
+        "O2"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "N",
+        "N"
+      ],
+      "products": [
+        "N2"
+      ],
+      "type": "elementary",
+      "note": "Trojna vez je zelo močna, zato je N₂ skoraj nereaktiven."
+    },
+    {
+      "reactants": [
+        "Cl",
+        "Cl"
+      ],
+      "products": [
+        "Cl2"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "H",
+        "O"
+      ],
+      "products": [
+        "OH"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "OH",
+        "H"
+      ],
+      "products": [
+        "H2O"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "H2",
+        "O"
+      ],
+      "products": [
+        "OH",
+        "H"
+      ],
+      "type": "elementary",
+      "note": "Ključni korak gorenja vodika."
+    },
+    {
+      "reactants": [
+        "OH",
+        "H2"
+      ],
+      "products": [
+        "H2O",
+        "H"
+      ],
+      "type": "elementary",
+      "note": "Glavni korak, v katerem v plamenu nastane voda."
+    },
+    {
+      "reactants": [
+        "H",
+        "O2"
+      ],
+      "products": [
+        "OH",
+        "O"
+      ],
+      "type": "elementary",
+      "note": "Najpomembnejša reakcija pri gorenju vodika."
+    },
+    {
+      "reactants": [
+        "H2O",
+        "O"
+      ],
+      "products": [
+        "OH",
+        "OH"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "OH",
+        "OH"
+      ],
+      "products": [
+        "H2O2"
+      ],
+      "type": "elementary",
+      "note": "Realen nastanek vodikovega peroksida."
+    },
+    {
+      "reactants": [
+        "H",
+        "Cl"
+      ],
+      "products": [
+        "HCl"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "H",
+        "Cl2"
+      ],
+      "products": [
+        "HCl",
+        "Cl"
+      ],
+      "type": "elementary",
+      "note": "Verižna reakcija klora z vodikom na svetlobi."
+    },
+    {
+      "reactants": [
+        "Cl",
+        "H2"
+      ],
+      "products": [
+        "HCl",
+        "H"
+      ],
+      "type": "elementary",
+      "note": "Drugi korak iste verižne reakcije."
+    },
+    {
+      "reactants": [
+        "H2",
+        "Cl2"
+      ],
+      "products": [
+        "HCl",
+        "HCl"
+      ],
+      "type": "net",
+      "note": "Šolska reakcija: H₂ + Cl₂ → 2 HCl."
+    },
+    {
+      "reactants": [
+        "C",
+        "H"
+      ],
+      "products": [
+        "CH"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "CH",
+        "H"
+      ],
+      "products": [
+        "CH2"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "CH2",
+        "H"
+      ],
+      "products": [
+        "CH3"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "CH3",
+        "H"
+      ],
+      "products": [
+        "CH4"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "CH",
+        "H2"
+      ],
+      "products": [
+        "CH2",
+        "H"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "CH2",
+        "H2"
+      ],
+      "products": [
+        "CH3",
+        "H"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "CH3",
+        "H2"
+      ],
+      "products": [
+        "CH4",
+        "H"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "N",
+        "H"
+      ],
+      "products": [
+        "NH"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "NH",
+        "H"
+      ],
+      "products": [
+        "NH2"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "NH2",
+        "H"
+      ],
+      "products": [
+        "NH3"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "NH",
+        "H2"
+      ],
+      "products": [
+        "NH2",
+        "H"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "NH2",
+        "H2"
+      ],
+      "products": [
+        "NH3",
+        "H"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "C",
+        "O"
+      ],
+      "products": [
+        "CO"
+      ],
+      "type": "elementary",
+      "note": "Zgodi se v plamenu."
+    },
+    {
+      "reactants": [
+        "C",
+        "O2"
+      ],
+      "products": [
+        "CO",
+        "O"
+      ],
+      "type": "elementary",
+      "note": "Nepopolno gorenje ogljika."
+    },
+    {
+      "reactants": [
+        "CO",
+        "O"
+      ],
+      "products": [
+        "CO2"
+      ],
+      "type": "elementary"
+    },
+    {
+      "reactants": [
+        "CO",
+        "OH"
+      ],
+      "products": [
+        "CO2",
+        "H"
+      ],
+      "type": "elementary",
+      "note": "Glavni način, kako v plamenu CO postane CO₂."
+    },
+    {
+      "reactants": [
+        "CO",
+        "O2"
+      ],
+      "products": [
+        "CO2",
+        "O"
+      ],
+      "type": "elementary",
+      "note": "Počasna, a realna reakcija."
+    },
+    {
+      "reactants": [
+        "Na",
+        "Cl"
+      ],
+      "products": [
+        "NaCl"
+      ],
+      "type": "elementary",
+      "note": "V plinski fazi."
+    },
+    {
+      "reactants": [
+        "Na",
+        "Cl2"
+      ],
+      "products": [
+        "NaCl",
+        "Cl"
+      ],
+      "type": "elementary",
+      "note": "»Harpunska« reakcija."
+    },
+    {
+      "reactants": [
+        "Mg",
+        "O"
+      ],
+      "products": [
+        "MgO"
+      ],
+      "type": "elementary",
+      "note": "V plinski fazi."
+    },
+    {
+      "reactants": [
+        "Mg",
+        "O2"
+      ],
+      "products": [
+        "MgO",
+        "O"
+      ],
+      "type": "net",
+      "note": "Polovica šolske reakcije 2 Mg + O₂ → 2 MgO."
+    },
+    {
+      "reactants": [
+        "Ca",
+        "O"
+      ],
+      "products": [
+        "CaO"
+      ],
+      "type": "elementary",
+      "note": "V plinski fazi."
+    },
+    {
+      "reactants": [
+        "Ca",
+        "O2"
+      ],
+      "products": [
+        "CaO",
+        "O"
+      ],
+      "type": "net",
+      "note": "Polovica šolske reakcije 2 Ca + O₂ → 2 CaO."
+    },
+    {
+      "reactants": [
+        "Mg",
+        "Cl2"
+      ],
+      "products": [
+        "MgCl2"
+      ],
+      "type": "net"
+    },
+    {
+      "reactants": [
+        "S",
+        "O2"
+      ],
+      "products": [
+        "SO2"
+      ],
+      "type": "net",
+      "note": "Gorenje žvepla."
+    },
+    {
+      "reactants": [
+        "SO2",
+        "O"
+      ],
+      "products": [
+        "SO3"
+      ],
+      "type": "elementary",
+      "note": "Oksidacija v ozračju."
+    },
+    {
+      "reactants": [
+        "SO3",
+        "H2O"
+      ],
+      "products": [
+        "H2SO4"
+      ],
+      "type": "elementary",
+      "note": "Kisli dež in kontaktni postopek."
+    },
+    {
+      "reactants": [
+        "SO2",
+        "H2O2"
+      ],
+      "products": [
+        "H2SO4"
+      ],
+      "type": "elementary",
+      "note": "Glavna pot kislega dežja v oblačnih kapljicah."
+    },
+    {
+      "reactants": [
+        "Na",
+        "H2O"
+      ],
+      "products": [
+        "NaOH",
+        "H"
+      ],
+      "type": "net",
+      "note": "Polovica šolske reakcije 2 Na + 2 H₂O → 2 NaOH + H₂."
+    },
+    {
+      "reactants": [
+        "CaO",
+        "H2O"
+      ],
+      "products": [
+        "Ca(OH)2"
+      ],
+      "type": "net",
+      "note": "Gašenje apna."
+    },
+    {
+      "reactants": [
+        "NaOH",
+        "HCl"
+      ],
+      "products": [
+        "NaCl",
+        "H2O"
+      ],
+      "type": "net",
+      "note": "Nevtralizacija."
+    },
+    {
+      "reactants": [
+        "CaO",
+        "CO2"
+      ],
+      "products": [
+        "CaCO3"
+      ],
+      "type": "net",
+      "note": "Vezava ogljikovega dioksida v apnenec."
+    },
+    {
+      "reactants": [
+        "Ca",
+        "Cl2"
+      ],
+      "products": [
+        "CaCl2"
+      ],
+      "type": "net",
+      "note": "Kalcij odda po en elektron vsakemu od dveh atomov klora."
+    },
+    {
+      "reactants": [
+        "NH3",
+        "HCl"
+      ],
+      "products": [
+        "NH4Cl"
+      ],
+      "type": "net",
+      "note": "Amoniak sprejme proton iz klorovodikove kisline; nastaneta iona NH₄⁺ in Cl⁻."
+    },
+    {
+      "reactants": [
+        "CO2",
+        "H2O"
+      ],
+      "products": [
+        "H2CO3"
+      ],
+      "type": "net",
+      "note": "Ogljikov dioksid se raztaplja v vodi in vzpostavi ravnotežje z ogljikovo kislino."
+    },
+    {
+      "reactants": [
+        "S",
+        "H2"
+      ],
+      "products": [
+        "H2S"
+      ],
+      "type": "net",
+      "note": "Vodik reagira z žveplom pri povišani temperaturi."
+    },
+    {
+      "reactants": [
+        "NaOH",
+        "CO2"
+      ],
+      "products": [
+        "NaHCO3"
+      ],
+      "type": "net",
+      "note": "Pri vezavi ogljikovega dioksida nastane hidrogenkarbonat."
+    },
+    {
+      "reactants": [
+        "Na",
+        "OH"
+      ],
+      "products": [
+        "NaOH"
+      ],
+      "type": "elementary",
+      "note": "V plinski fazi se atom natrija veže z radikalom OH."
+    },
+    {
+      "reactants": [
+        "NH3",
+        "H2CO3"
+      ],
+      "products": [
+        "NH4HCO3"
+      ],
+      "type": "net",
+      "note": "Amoniak sprejme proton iz ogljikove kisline in nastane amonijev hidrogenkarbonat."
+    },
+    {
+      "reactants": [
+        "NH4HCO3",
+        "NaCl"
+      ],
+      "products": [
+        "NaHCO3",
+        "NH4Cl"
+      ],
+      "type": "net",
+      "note": "V Solvayevem postopku se izloči natrijev hidrogenkarbonat, nastane pa amonijev klorid."
+    },
+    {
+      "reactants": [
+        "N",
+        "O2"
+      ],
+      "products": [
+        "NO",
+        "O"
+      ],
+      "type": "elementary",
+      "note": "Pri visokih temperaturah nastaja dušikov oksid; gre za poenostavljen korak dušikove oksidacije."
+    },
+    {
+      "reactants": [
+        "NO",
+        "O"
+      ],
+      "products": [
+        "NO2"
+      ],
+      "type": "net",
+      "note": "Poenostavljen korak oksidacije; v zraku NO običajno oksidira z ozonom."
+    },
+    {
+      "reactants": [
+        "NO2",
+        "OH"
+      ],
+      "products": [
+        "HNO3"
+      ],
+      "type": "elementary",
+      "note": "V ozračju hidroksilni radikal pretvarja dušikov dioksid v dušikovo kislino."
+    }
   ],
   "rejections": [
-    {"reactants": ["N2", "H2"], "reason": "Trojna vez v N₂ je zelo močna. V industriji amoniak delajo s katalizatorjem pri 450 °C in visokem tlaku (Haber-Boschev postopek). Poskusi z atomom N."},
-    {"reactants": ["C", "H2"], "reason": "Ogljik potrebuje 4 vodike. Gradi postopoma: najprej C + H."},
-    {"reactants": ["H2", "O2"], "reason": "Mešanica vodika in kisika potrebuje iskro. Poskusi H + O₂."},
-    {"reactants": ["CH4", "O2"], "reason": "Gorenje metana poteka v mnogo korakih. V tej igri ga ne sestavljamo."},
-    {"reactants": ["H2O", "H2O"], "reason": "Voda se ne veže sama s sabo v novo snov."},
-    {"reactants": ["Mg", "Cl"], "reason": "Magnezij odda 2 elektrona, zato potrebuje 2 klora. Poskusi Mg + Cl₂."},
-    {"reactants": ["CO2", "H2O"], "reason": "V vodi se nekaj CO₂ raztopi v ogljikovo kislino, a te igra ne vsebuje."}
+    {
+      "reactants": [
+        "N2",
+        "H2"
+      ],
+      "reason": "Trojna vez v N₂ je zelo močna. V industriji amoniak delajo s katalizatorjem pri 450 °C in visokem tlaku (Haber-Boschev postopek). Poskusi z atomom N."
+    },
+    {
+      "reactants": [
+        "C",
+        "H2"
+      ],
+      "reason": "Ogljik potrebuje 4 vodike. Gradi postopoma: najprej C + H."
+    },
+    {
+      "reactants": [
+        "H2",
+        "O2"
+      ],
+      "reason": "Mešanica vodika in kisika potrebuje iskro. Poskusi H + O₂."
+    },
+    {
+      "reactants": [
+        "CH4",
+        "O2"
+      ],
+      "reason": "Gorenje metana poteka v mnogo korakih. V tej igri ga ne sestavljamo."
+    },
+    {
+      "reactants": [
+        "H2O",
+        "H2O"
+      ],
+      "reason": "Voda se ne veže sama s sabo v novo snov."
+    },
+    {
+      "reactants": [
+        "Mg",
+        "Cl"
+      ],
+      "reason": "Magnezij odda 2 elektrona, zato potrebuje 2 klora. Poskusi Mg + Cl₂."
+    }
   ],
   "rejectionDefaults": {
     "metals": "Kovine ne tvorijo molekul, ampak kovinsko mrežo.",

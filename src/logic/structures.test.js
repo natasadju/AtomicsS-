@@ -58,6 +58,12 @@ test('vsaka snov in vmesni delec ima zgradbo', () => {
   assert.deepEqual(missing, [])
 })
 
+test('kalcijev karbonat pokaže karbonatno skupino in ionske privlačne sile', () => {
+  const { bonds } = structures.CaCO3
+  assert.equal(bonds.filter((bond) => bond.type === 'ionic').length, 2)
+  assert.equal(bonds.filter((bond) => !bond.type).length, 3)
+})
+
 test('ionske spojine so nevtralne, kovalentne pa brez nabojev', () => {
   for (const substance of molecules.substances) {
     const charges = structures[substance.id].atoms.map((atom) => CHARGE_VALUES[atom.charge] ?? 0)

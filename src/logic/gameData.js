@@ -25,7 +25,7 @@ export const {
 })
 
 export { atoms }
-// Števec napredka (x/19): brez fragmentov in dodatnih snovi, kot je SO₃.
+// Števec napredka (x/29): brez fragmentov in dodatnih snovi, kot je SO₃.
 export const TOTAL_SUBSTANCES = allSubstances.filter((s) => countsInProgress(s.id)).length
 
 // Ključne snovi (ključi v featured.json) ob odkritju odprejo velik, opisni infoboks.
