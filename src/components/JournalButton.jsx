@@ -27,7 +27,7 @@ function JournalButton({ onClick, hasUnseen = false, shakeKey = 0 }) {
     <button
       type="button"
       className="island journal-island"
-      aria-label={hasUnseen ? 'Laboratorijski dnevnik – novo odkritje' : 'Laboratorijski dnevnik'}
+      aria-label={hasUnseen ? 'Laboratorijski zvezek – novo odkritje' : 'Laboratorijski zvezek'}
       onClick={onClick}
     >
       <span

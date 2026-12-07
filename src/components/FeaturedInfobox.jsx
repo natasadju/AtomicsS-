@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { describeBond, describeProperty } from '../logic/describeSubstance.js'
 import { previewScale } from '../logic/structures.js'
+import { trapTabKey } from '../logic/focusTrap.js'
 import FeaturedContent from './FeaturedContent.jsx'
 import { SparkIcon } from './Infobox.jsx'
 import Molecule from './Molecule.jsx'
@@ -52,6 +53,7 @@ function FeaturedInfobox({ substance, featured, originId, onClose }) {
   const slotRef = useRef(null)
   const flyerRef = useRef(null)
   const closeRef = useRef(null)
+  const dialogRef = useRef(null)
   const markLanded = useCallback(() => setLanded(true), [])
 
   useEffect(() => {
@@ -61,12 +63,17 @@ function FeaturedInfobox({ substance, featured, originId, onClose }) {
 
   useEffect(() => {
     if (!ready) return
+    const trigger = document.activeElement
     closeRef.current?.focus()
     const onKey = (event) => {
       if (event.key === 'Escape') onClose()
+      else trapTabKey(event, dialogRef.current)
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus()
+    }
   }, [ready, onClose])
 
   useFlight({ ready, landed, originId, substanceId: substance.id, slotRef, flyerRef, onLanded: markLanded })
@@ -82,6 +89,7 @@ function FeaturedInfobox({ substance, featured, originId, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="featured-title"
+        ref={dialogRef}
         onClick={(event) => event.stopPropagation()}
       >
         <header className="featured__head">

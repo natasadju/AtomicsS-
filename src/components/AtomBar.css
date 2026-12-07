@@ -196,11 +196,15 @@
   .atom-bar__row {
     display: flex;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     padding: 2px;
+    scrollbar-width: thin;
+    touch-action: pan-x;
   }
 
   .atom-chip {
     width: 52px;
     height: 54px;
+    touch-action: pan-x;
   }
 }

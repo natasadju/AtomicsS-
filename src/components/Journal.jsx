@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import MoleculePreview from './MoleculePreview.jsx'
 import SubstanceDetails from './SubstanceDetails.jsx'
+import { trapTabKey } from '../logic/focusTrap.js'
 import './Journal.css'
 
 // Laboratorijski dnevnik: celozaslonski overlay v obliki odprte knjige.
@@ -11,6 +12,7 @@ function Journal({ substances = [], discoveries = [], newIds = [], onClose, onSe
   const [selectedId, setSelectedId] = useState(null)
   const [confirmingReset, setConfirmingReset] = useState(false)
   const closeRef = useRef(null)
+  const dialogRef = useRef(null)
 
   const discoveredAtById = new Map(discoveries.map((d) => [d.id, d.discoveredAt]))
   const selected = substances.find((substance) => substance.id === selectedId) ?? null
@@ -21,6 +23,7 @@ function Journal({ substances = [], discoveries = [], newIds = [], onClose, onSe
     closeRef.current?.focus()
     const onKey = (event) => {
       if (event.key === 'Escape') onClose()
+      else trapTabKey(event, dialogRef.current)
     }
     window.addEventListener('keydown', onKey)
     return () => {
@@ -40,7 +43,8 @@ function Journal({ substances = [], discoveries = [], newIds = [], onClose, onSe
         className="journal"
         role="dialog"
         aria-modal="true"
-        aria-label="Laboratorijski dnevnik"
+        aria-labelledby="journal-title"
+        ref={dialogRef}
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -54,7 +58,7 @@ function Journal({ substances = [], discoveries = [], newIds = [], onClose, onSe
         </button>
 
         <div className="journal__page journal__page--left">
-          <h2 className="journal__heading">Odkrite snovi</h2>
+          <h2 id="journal-title" className="journal__heading">Laboratorijski dnevnik</h2>
           {substances.length === 0 ? (
             <p className="journal__empty">
               Še nisi odkril nobene snovi – poskusi združiti atome na platnu.
