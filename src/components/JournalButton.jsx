@@ -36,6 +36,7 @@ function JournalButton({ onClick, hasUnseen = false, shakeKey = 0 }) {
       >
         <BookIcon />
       </span>
+      <span className="journal-island__label">Laboratorijski zvezek</span>
       {hasUnseen && <span className="journal-island__badge" aria-hidden="true" />}
     </button>
   )

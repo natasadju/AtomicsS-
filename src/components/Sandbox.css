@@ -18,7 +18,25 @@
 }
 
 .sandbox-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 280px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.88);
   color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: center;
+  pointer-events: none;
+}
+
+.sandbox-hint strong {
+  color: var(--color-text);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
 }
 
 .placed-item {

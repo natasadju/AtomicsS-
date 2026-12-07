@@ -2,14 +2,20 @@
   position: fixed;
   bottom: 24px;
   right: 24px;
-  width: 60px;
-  height: 60px;
+  min-height: 52px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 9px;
+  padding: 0 14px;
   color: var(--color-text-muted);
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s;
+}
+
+.journal-island__label {
+  font-size: 0.76rem;
+  font-weight: 700;
 }
 
 .journal-island:hover {
@@ -54,13 +60,24 @@
 /* Rdeča pika: neopaženo odkritje. */
 .journal-island__badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 7px;
+  right: 7px;
   width: 11px;
   height: 11px;
   border-radius: 50%;
   background-color: var(--color-remove);
   border: 2px solid var(--color-surface);
+}
+
+@media (max-width: 760px) {
+  .journal-island {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .journal-island__label {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

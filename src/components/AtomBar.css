@@ -1,44 +1,70 @@
 .atom-bar {
-  top: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: calc(100vw - 48px);
+  top: 18px;
+  left: 18px;
+  width: 224px;
+  max-width: calc(100vw - 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.atom-bar__heading {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  justify-content: space-between;
+}
+
+.atom-bar__title {
+  color: var(--color-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.atom-bar__count {
+  color: var(--color-text-subtle);
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .atom-bar__row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.atom-bar__divider {
-  align-self: stretch;
-  width: 2px;
-  border-radius: 1px;
-  background-color: var(--color-border-soft);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 /* --- Ploščica atoma --- */
 .atom-chip {
-  width: 54px;
-  height: 54px;
+  width: 100%;
+  min-width: 0;
+  height: 62px;
   flex-shrink: 0;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  border: 2px solid var(--color-border);
+  gap: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-soft);
   background-color: var(--color-surface);
   color: var(--color-text);
   font-family: inherit;
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 700;
   cursor: grab;
   touch-action: none;
+}
+
+.atom-chip__name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .atom-chip--kovina {
@@ -97,7 +123,9 @@
 /* --- Preklopnik "odkleni vse" --- */
 .atom-bar__toggle {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
+  gap: 9px;
   cursor: pointer;
 }
 
@@ -115,6 +143,12 @@
   border-radius: 999px;
   background-color: var(--color-locked);
   transition: background-color 0.15s ease;
+}
+
+.atom-bar__toggle-label {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .atom-bar__toggle-track::after {
@@ -146,5 +180,27 @@
   .atom-bar__toggle-track,
   .atom-bar__toggle-track::after {
     transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .atom-bar {
+    top: 12px;
+    left: 12px;
+    width: calc(100vw - 24px);
+    max-width: none;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .atom-bar__row {
+    display: flex;
+    overflow-x: auto;
+    padding: 2px;
+  }
+
+  .atom-chip {
+    width: 52px;
+    height: 54px;
   }
 }

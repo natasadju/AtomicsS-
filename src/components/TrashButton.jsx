@@ -50,6 +50,7 @@ function TrashButton({ isDragging = false }) {
       <span className="trash-island__icon">
         <TrashIcon />
       </span>
+      <span className="trash-island__label">Odstrani</span>
     </button>
   )
 }
