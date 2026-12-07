@@ -1,0 +1,307 @@
+/* Zamegljen overlay čez cel zaslon – enak videz kot laboratorijski dnevnik. */
+.education-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.education {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+  height: min(620px, calc(100vh - 48px));
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.22);
+  overflow: hidden;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-text);
+}
+
+.education__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 18px 20px 14px 24px;
+  border-bottom: 2px solid var(--color-border-soft);
+}
+
+.education__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.education__title span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.education__tabs {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+}
+
+.education__tab {
+  padding: 7px 14px;
+  border: 2px solid var(--color-border-soft);
+  border-radius: 999px;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.education__tab:hover {
+  border-color: var(--color-primary);
+}
+
+.education__tab--active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.education__tab:focus-visible,
+.education__close:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.education__close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-text-subtle);
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.education__close:hover {
+  color: var(--color-text);
+}
+
+.education__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px 24px;
+}
+
+.education__summary {
+  margin: 0 0 16px;
+  color: var(--color-text-muted);
+}
+
+.education__group {
+  margin-bottom: 18px;
+}
+
+.education__group-title {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.education__list,
+.education__badges,
+.education__log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Izzivi --- */
+.education__challenge {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border: 2px solid var(--color-border-soft);
+  border-radius: 14px;
+}
+
+.education__challenge--done {
+  border-color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 7%, var(--color-surface));
+}
+
+.education__challenge--locked {
+  opacity: 0.55;
+}
+
+.education__check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border-soft);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.education__challenge--done .education__check {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.education__challenge-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.education__challenge-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.education__challenge-title {
+  font-weight: 700;
+}
+
+.education__challenge-points {
+  flex: none;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.education__challenge-task,
+.education__challenge-explanation,
+.education__challenge-locked {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.education__challenge-explanation {
+  color: var(--color-text-muted);
+}
+
+.education__challenge-locked {
+  font-style: italic;
+  color: var(--color-text-subtle);
+}
+
+.education__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* --- Dosežki --- */
+.education__badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.education__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border: 2px dashed var(--color-border-soft);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--color-text-subtle);
+}
+
+.education__badge--unlocked {
+  border-style: solid;
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.education__badge-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.education__badge--unlocked .education__badge-icon {
+  color: var(--atom-S);
+}
+
+.education__badge-title {
+  font-weight: 700;
+}
+
+.education__badge-text {
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+/* --- Statistika --- */
+.education__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0 0 22px;
+}
+
+.education__stat {
+  padding: 10px 12px;
+  border: 2px solid var(--color-border-soft);
+  border-radius: 12px;
+}
+
+.education__stat dt {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.education__stat dd {
+  margin: 2px 0 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.education__log-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-border-soft);
+  font-size: 0.9rem;
+}
+
+.education__log-points {
+  flex: none;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.education__empty,
+.education__note {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text-subtle);
+}

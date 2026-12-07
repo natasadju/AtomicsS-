@@ -11,7 +11,22 @@ export function serializeEducation(state) {
   return JSON.stringify({
     version: EDUCATION_STORAGE_VERSION,
     ...Object.fromEntries(COUNTERS.map((key) => [key, state[key]])),
+    reactionKeys: state.reactionKeys,
+    completedChallenges: state.completedChallenges,
+    seenAchievements: state.seenAchievements,
     scoreEvents: state.scoreEvents,
+  })
+}
+
+const list = (value) => (Array.isArray(value) ? value : [])
+
+// Ohrani le prve pojavitve elementov, ki ustrezajo pogoju (po ključu keyOf).
+function uniqueValid(items, isValid, keyOf = (item) => item) {
+  const seen = new Set()
+  return list(items).filter((item) => {
+    const ok = isValid(item) && !seen.has(keyOf(item))
+    if (ok) seen.add(keyOf(item))
+    return ok
   })
 }
 
@@ -20,12 +35,16 @@ const isNumber = (value) => typeof value === 'number' && Number.isFinite(value)
 
 /**
  * Iz shranjenega niza naredi veljavno stanje ali vrne null.
- * Neveljavne števce zamenja z začetnimi, neznane snovi v točkah preskoči.
+ * Neveljavne števce zamenja z začetnimi, neznane snovi in izzive preskoči.
  *
  * @param {string | null} raw
- * @param {{ initialState: object, exists: (id: string) => boolean }} deps
+ * @param {{
+ *   initialState: object,
+ *   exists: (id: string) => boolean,
+ *   isChallenge?: (id: string) => boolean,
+ * }} deps
  */
-export function deserializeEducation(raw, { initialState, exists }) {
+export function deserializeEducation(raw, { initialState, exists, isChallenge = () => false }) {
   if (!raw) return null
 
   let data
@@ -40,20 +59,31 @@ export function deserializeEducation(raw, { initialState, exists }) {
     COUNTERS.map((key) => [key, isCount(data[key]) ? data[key] : initialState[key]]),
   )
 
-  const seen = new Set()
-  const scoreEvents = (Array.isArray(data.scoreEvents) ? data.scoreEvents : []).filter((event) => {
-    const ok =
-      event &&
-      event.type === 'discovery' &&
-      exists(event.id) &&
-      !seen.has(event.id) &&
-      isCount(event.points) &&
-      isNumber(event.at)
-    if (ok) seen.add(event.id)
-    return ok
-  })
+  const isString = (value) => typeof value === 'string'
+  const knownEvent = (event) =>
+    (event.type === 'discovery' && exists(event.id)) || (event.type === 'challenge' && isChallenge(event.id))
 
-  return { ...initialState, ...counters, scoreEvents }
+  const scoreEvents = uniqueValid(
+    data.scoreEvents,
+    (event) => event && knownEvent(event) && isCount(event.points) && isNumber(event.at),
+    (event) => `${event.type}:${event.id}`,
+  )
+  const completedChallenges = uniqueValid(
+    data.completedChallenges,
+    (entry) => entry && isChallenge(entry.id) && isNumber(entry.at),
+    (entry) => entry.id,
+  )
+  const reactionKeys = uniqueValid(data.reactionKeys, isString)
+  const seenAchievements = uniqueValid(data.seenAchievements, isString)
+
+  return {
+    ...initialState,
+    ...counters,
+    reactionKeys,
+    completedChallenges,
+    seenAchievements,
+    scoreEvents,
+  }
 }
 
 // Branje in pisanje sta v try/catch: v zasebnem načinu localStorage lahko vrže napako.

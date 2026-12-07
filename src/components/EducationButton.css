@@ -1,0 +1,60 @@
+.education-island {
+  top: 24px;
+  right: 24px;
+  height: 60px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.education-island:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.education-island:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.education-island__points {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.education-island__unit {
+  font-size: 0.8rem;
+}
+
+/* Rdeča pika: nov dosežek. */
+.education-island__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--color-remove);
+  border: 2px solid var(--color-surface);
+}
+
+/* Na ožjih zaslonih bi gumb prekril vrstico z atomi, zato gre pod njo. */
+@media (max-width: 960px) {
+  .education-island {
+    top: 100px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education-island {
+    transition: none;
+  }
+}

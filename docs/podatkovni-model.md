@@ -116,7 +116,7 @@ Iz njih `chemistry.js` izpelje `parseFormula(id)` (sestava iz ID-ja, npr. `Ca(OH
 in `getChemistryFacts(id)`. Testi preverijo, da se oksidacijska števila seštejejo v 0 in da se
 napoved vezi iz ΔEN ujema s poljem `bond` v `molecules.json`.
 
-### Točke in statistika – `src/context/educationReducer.js`, `EducationProvider.jsx`, `useEducation()`
+### Točke, izzivi in statistika – `src/context/educationReducer.js`, `EducationProvider.jsx`, `useEducation()`
 Ločen kontekst znotraj `<GameProvider>`. Opazuje `lastResult` in vsako kombinacijo zabeleži;
 stanja igre ne spreminja.
 
@@ -124,12 +124,31 @@ stanja igre ne spreminja.
 |---|---|
 | `attempts`, `successes`, `failures` | število kombinacij |
 | `streak`, `bestStreak` | zaporedne uspešne kombinacije |
-| `scoreEvents` | dobljene točke `{ type: 'discovery', id, points, at }` |
+| `reactionKeys` | izvedene reakcije (ključ `recipeKey`, npr. `'HCl+NaOH'`) |
+| `completedChallenges` | opravljeni izzivi `{ id, at }` |
+| `seenAchievements` | dosežki, za katere je bilo obvestilo že prikazano |
+| `scoreEvents` | dobljene točke `{ type: 'discovery' | 'challenge', id, points, at }` |
 
-Izpeljano: `points` (vsota), `accuracy` (% uspešnih ali `null`). Akcija: `resetEducation()`
-(kliče se skupaj z `reset()` v gumbu »Začni znova«).
+Izpeljano: `points` (vsota), `accuracy` (% uspešnih ali `null`), `challenges` (izzivi z
+`completed`), `achievements` (dosežki z `unlocked`), `unseenAchievements`.
+Akciji: `markAchievementSeen(id)`, `resetEducation()` (kliče se skupaj z `reset()` v gumbu »Začni znova«).
 
-Točkovanje (`src/logic/scoring.js`): nova stabilna snov = stopnja × 10, nov fragment = 5.
-Neuspeh ne odvzame točk. Pri vklopljenem »odkleni vse« se točke ne podeljujejo.
+Točkovanje (`src/logic/scoring.js`): nova stabilna snov = stopnja × 10, nov fragment = 5,
+opravljen izziv = stopnja izziva × 15. Neuspeh ne odvzame točk. Pri vklopljenem »odkleni vse«
+se točke ne podeljujejo (izzivi se še vedno označijo kot opravljeni).
+
+### Izzivi – `src/data/challenges.js`, `src/logic/challenges.js`
+16 izzivov po stopnjah. Izziv ima pogoj `match(s)` nad odkrito snovjo (snov iz `molecules.json`,
+združena s `getChemistryFacts`) ali `reaction` (par reaktantov, ki ga je treba izvesti, npr.
+nevtralizacija NaOH + HCl). Testi preverijo, da je vsak izziv rešljiv s snovmi do svoje stopnje.
+
+### Dosežki – `src/data/achievements.js`, `src/logic/achievements.js`
+Dosežki se ne shranjujejo, ampak izračunajo iz odkritij (`getProgress`), oblik odkritih snovi,
+statistike, točk in izzivov. Shrani se le `seenAchievements` za obvestilo.
+
+### Prikaz
+- `EducationButton` – otok desno zgoraj s točkami (rdeča pika ob novem dosežku).
+- `EducationPanel` – overlay z zavihki Izzivi / Dosežki / Statistika.
+- `AchievementToast` – obvestilo o novem dosežku, samo se zapre po 4,5 s.
 
 Shranjevanje: `src/logic/educationPersistence.js`, ključ `atomics:education` (ločeno od `atomics:game`).

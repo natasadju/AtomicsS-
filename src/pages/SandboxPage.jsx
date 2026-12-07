@@ -10,6 +10,9 @@ import TrashButton, { TRASH_ID } from '../components/TrashButton.jsx'
 import JournalButton from '../components/JournalButton.jsx'
 import Journal from '../components/Journal.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
+import EducationButton from '../components/EducationButton.jsx'
+import EducationPanel from '../components/EducationPanel.jsx'
+import AchievementToast from '../components/AchievementToast.jsx'
 import Sandbox, { SANDBOX_ID } from '../components/Sandbox.jsx'
 import { useGame } from '../context/useGame.js'
 import { useEducation } from '../context/useEducation.js'
@@ -59,7 +62,11 @@ function SandboxPage() {
         unlockAtom,
         reset,
     } = useGame()
-    const { resetEducation } = useEducation()
+    const { points, unseenAchievements, markAchievementSeen, resetEducation } = useEducation()
+
+    // IZZIVI IN DOSEŽKI – samo UI stanje: ali je panel odprt. Obvestilo kaže prvi neviden dosežek.
+    const [educationOpen, setEducationOpen] = useState(false)
+    const toastAchievement = unseenAchievements[0] ?? null
 
     // Odklepanje atomov po stopnjah: iz odkritij izračunamo trenutno stopnjo in odklenemo atome
     // vseh stopenj do vključno te. Deluje tudi ob zagonu (npr. po osvežitvi iz shranjenih odkritij).
@@ -122,6 +129,7 @@ function SandboxPage() {
     const handleReset = () => {
         reset()
         resetEducation()
+        setEducationOpen(false)
         setNewIds([])
         setHasUnseenDiscovery(false)
         setJournalOpen(false)
@@ -201,6 +209,11 @@ function SandboxPage() {
                         hasUnseen={hasUnseenDiscovery}
                         shakeKey={journalShake}
                     />
+                    <EducationButton
+                        points={points}
+                        hasUnseen={unseenAchievements.length > 0}
+                        onClick={() => setEducationOpen(true)}
+                    />
                 </div>
 
                 <DragOverlay modifiers={overlayModifiers} dropAnimation={null}>
@@ -246,6 +259,17 @@ function SandboxPage() {
                     onClose={() => setJournalOpen(false)}
                     onSeen={markSeen}
                     onReset={handleReset}
+                />
+            )}
+
+            {educationOpen && <EducationPanel onClose={() => setEducationOpen(false)} />}
+
+            {/* Obvestilo počaka, da se zaprejo overlayi (velik infoboks, dnevnik, panel izzivov). */}
+            {toastAchievement && !featured && !journalOpen && !educationOpen && (
+                <AchievementToast
+                    key={toastAchievement.id}
+                    achievement={toastAchievement}
+                    onClose={() => markAchievementSeen(toastAchievement.id)}
                 />
             )}
         </>

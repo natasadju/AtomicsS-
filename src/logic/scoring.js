@@ -3,11 +3,15 @@
 // Pravila:
 //   - nova stabilna snov: stopnja snovi × POINTS_PER_LEVEL (H₂ = 10, H₂SO₄ = 40)
 //   - nov fragment (OH, CH₃ ...): FRAGMENT_POINTS
+//   - opravljen izziv: stopnja izziva × CHALLENGE_POINTS_PER_STAGE (15 / 30 / 45 / 60)
 //   - neuspela kombinacija NE odvzame točk – napake so del učenja
 //   - ko je vklopljeno "odkleni vse", se točke ne podeljujejo (stopnje so preskočene)
 
 export const POINTS_PER_LEVEL = 10
 export const FRAGMENT_POINTS = 5
+export const CHALLENGE_POINTS_PER_STAGE = 15
+
+export const pointsForChallenge = (challenge) => (challenge.stage ?? 1) * CHALLENGE_POINTS_PER_STAGE
 
 /**
  * Točke za prvo odkritje snovi z danim ID-jem.

@@ -1,6 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { CHALLENGES } from '../data/challenges.js'
+import { createFactsGetter } from '../logic/challenges.js'
 import { createCombiner } from '../logic/combine.js'
 import { accuracyOf, FRAGMENT_POINTS, pointsForDiscovery, totalPoints } from '../logic/scoring.js'
 import {
@@ -18,8 +20,9 @@ const { getSubstance, isFragment } = createCombiner({
   recipes: molecules.recipes,
 })
 const deps = { getSubstance, isFragment }
+const getFacts = createFactsGetter(getSubstance)
 
-const reducer = createEducationReducer(deps)
+const reducer = createEducationReducer({ ...deps, challenges: CHALLENGES, getFacts })
 const record = (result, extra = {}) => ({ type: EducationActionTypes.RECORD_RESULT, result, at: 1, ...extra })
 const success = (newDiscoveries = []) => ({
   type: newDiscoveries.length ? 'discovery' : 'known',
@@ -81,6 +84,45 @@ test('pri "odkleni vse" ni točk, statistika pa se beleži', () => {
   const s = reducer(createEducationInitialState(), record(success(['H2O']), { allUnlocked: true }))
   assert.equal(s.successes, 1)
   assert.deepEqual(s.scoreEvents, [])
+})
+
+test('odkritje, ki reši izziv, prinese še bonus točke izziva', () => {
+  const result = { ...success(['N2']), reactants: ['N', 'N'] }
+  const s = reducer(createEducationInitialState(), record(result, { discoveredIds: ['N2'] }))
+  assert.deepEqual(s.completedChallenges.map((c) => c.id), ['cista-kovalentna', 'trojna-vez'])
+  assert.deepEqual(
+    s.scoreEvents.map((e) => [e.type, e.id, e.points]),
+    [
+      ['discovery', 'N2', 10],
+      ['challenge', 'cista-kovalentna', 15],
+      ['challenge', 'trojna-vez', 15],
+    ],
+  )
+  assert.deepEqual(s.reactionKeys, ['N+N'])
+})
+
+test('izziv z reakcijo se opravi ob reakciji, tudi brez novega odkritja', () => {
+  const discoveredIds = ['NaOH', 'HCl', 'NaCl', 'H2O']
+  const s = reducer(
+    createEducationInitialState(),
+    record({ ...success(), reactants: ['NaOH', 'HCl'] }, { discoveredIds }),
+  )
+  const ids = s.completedChallenges.map((c) => c.id)
+  assert.ok(ids.includes('nevtralizacija'))
+  assert.ok(s.scoreEvents.some((e) => e.id === 'nevtralizacija' && e.points === 60))
+})
+
+test('izziv se ne opravi dvakrat; pri "odkleni vse" je opravljen, a brez točk', () => {
+  const action = record({ ...success(['N2']), reactants: ['N', 'N'] }, { discoveredIds: ['N2'], allUnlocked: true })
+  const s = run(createEducationInitialState(), [action, action])
+  assert.equal(s.completedChallenges.length, 2)
+  assert.deepEqual(s.scoreEvents, [])
+})
+
+test('obvestilo o dosežku se označi kot videno samo enkrat', () => {
+  const seen = { type: EducationActionTypes.MARK_ACHIEVEMENT_SEEN, id: 'prva-snov' }
+  const s = run(createEducationInitialState(), [seen, seen])
+  assert.deepEqual(s.seenAchievements, ['prva-snov'])
 })
 
 test('prazen izid ne spremeni stanja; ponastavitev vrne začetno stanje', () => {
