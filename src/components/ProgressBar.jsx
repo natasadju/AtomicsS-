@@ -94,9 +94,11 @@ function ProgressBar() {
       <div
         className="progress__track"
         role="progressbar"
+        aria-label="Napredek skozi vse stopnje"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(percent)}
+        aria-valuetext={`${discoveredCount} od ${total} snovi; ${Math.round(percent)} odstotkov`}
       >
         <div className="progress__fill" style={{ width: `${percent}%` }} />
         {boundaries.map((pos) => (
@@ -105,11 +107,11 @@ function ProgressBar() {
       </div>
       <p className="progress__overall">{discoveredCount} od {total} odkritih snovi</p>
 
-      <div className="progress__stages">
+      <ol className="progress__stages" aria-label="Stopnje napredka">
         {stages.map((s, i) => {
           const status = i < stage - 1 ? 'done' : i === stage - 1 ? 'current' : 'todo'
           return (
-            <div
+            <li
               className={`progress__stage progress__stage--${status}`}
               key={s.name}
             >
@@ -119,10 +121,10 @@ function ProgressBar() {
               <span className="progress__stage-count">
                 {s.discoveredCount} / {s.total}
               </span>
-            </div>
+            </li>
           )
         })}
-      </div>
+      </ol>
 
       <div className="progress__hint">
         <div className="progress__hint-copy">
@@ -134,12 +136,13 @@ function ProgressBar() {
           className="progress__hint-button"
           onClick={toggleHint}
           aria-expanded={hint.visible}
+          aria-controls="progress-hint-text"
         >
           {hint.visible ? 'Skrij namig' : 'Pokaži namig'}
         </button>
       </div>
       {hint.visible && (
-        <p className="progress__hint-text" aria-live="polite">
+        <p id="progress-hint-text" className="progress__hint-text" aria-live="polite">
           {hint.text}
         </p>
       )}
